@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffefd6">
+<title>Il était une fois… — Histoires pour les petits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Dégradés partagés par toutes les illustrations -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="shared-defs"></defs></svg>
+
+<!-- Écran d'accueil -->
+<main id="home" class="screen active">
+  <header class="home-header">
+    <h1>Il était une fois…</h1>
+    <p>Choisis une histoire !</p>
+  </header>
+  <div id="story-list" class="story-list"></div>
+  <button id="surprise" class="surprise-btn" type="button">🎲 Surprise !</button>
+</main>
+
+<!-- Lecteur d'histoire -->
+<section id="reader" class="screen" aria-live="polite">
+  <div class="topbar">
+    <button id="btn-home" class="round-btn" type="button" aria-label="Retour aux histoires">🏠</button>
+    <h2 id="reader-title"></h2>
+    <button id="btn-voice" class="round-btn" type="button" aria-label="Lire l'histoire à voix haute">🔊</button>
+  </div>
+
+  <div id="stage" class="stage">
+    <div id="illustration" class="illustration"></div>
+    <p id="page-text" class="page-text"></p>
+  </div>
+
+  <nav class="pager">
+    <button id="btn-prev" class="arrow-btn" type="button" aria-label="Page précédente">◀</button>
+    <div id="dots" class="dots"></div>
+    <button id="btn-next" class="arrow-btn next" type="button" aria-label="Page suivante">▶</button>
+  </nav>
+
+  <!-- Fin de l'histoire -->
+  <div id="the-end" class="the-end" hidden>
+    <div class="end-card">
+      <div class="end-stars">⭐🌟⭐</div>
+      <h3>Fin !</h3>
+      <p>Bravo, c'était une belle histoire !</p>
+      <div class="end-actions">
+        <button id="btn-again" class="big-btn" type="button">🔁 Encore</button>
+        <button id="btn-other" class="big-btn alt" type="button">📚 Autres histoires</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="illustrations.js"></script>
+<script src="stories.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
