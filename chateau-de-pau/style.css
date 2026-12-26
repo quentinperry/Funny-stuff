@@ -46,7 +46,13 @@ fieldset input:checked+span{background:var(--or);color:var(--encre);border-color
 #fiche{border-top:6px solid var(--gueules);padding-top:18px;scroll-margin-top:14px}
 #fiche header{display:flex;gap:16px;align-items:center} #fiche h3{font-size:clamp(1.9rem,6vw,2.7rem)}
 .icone{flex:none;width:76px;height:76px;padding:11px;background:var(--or)} .icone path{fill:none;stroke:#b0141e;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-.voir,.question{font-size:1.22rem;line-height:1.4} .question{font-size:1.45rem;margin-top:18px;font-weight:700}
+.voir,.question{font-size:1.22rem;line-height:1.4} .question{font-size:1.32rem;margin-top:18px;font-weight:700}
+.accroche{font:600 clamp(1.75rem,5.6vw,2.7rem)/1.12 var(--titre);margin:22px 0 6px;max-width:24em;text-wrap:balance}
+.paris{display:grid;gap:10px;margin:14px 0 0} .paris button{text-align:left;background:none;color:var(--texte);border-color:var(--gueules);font-size:1.1rem;padding:13px 16px} .paris button:hover{background:var(--or);color:var(--encre)} .paris .langue{border-color:transparent;font-weight:400;text-decoration:underline;color:var(--doux);padding-left:0}
+.resultat{font-size:1.2rem;border-bottom:2px solid var(--trait);padding-bottom:14px} .scene{font-size:1.16rem;line-height:1.6} #revelation{animation:ouvre .45s ease-out} @keyframes ouvre{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.piece{background:var(--or);color:var(--encre);padding:14px 18px;margin:22px 0 14px;max-width:26em} .piece span,.piece strong{display:block} .piece strong{font:600 1.65rem/1.1 var(--titre);margin:2px 0 4px}
+.commentaire{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:flex-start} .commentaire details{flex:1 1 220px} .suite{font-size:1.16rem;margin-top:12px}
+#pieces{display:grid;gap:24px 40px;margin:28px 0 40px} .legendes h3{font-size:1.7rem} #pieces h3{border-bottom:2px solid #ffffff80;padding-bottom:8px} #pieces ul{list-style:none;padding:0;margin:6px 0} #pieces a{display:block;padding:9px 0} #pieces p{margin-top:12px} .legendes button[aria-pressed=true]{background:#fff;border-color:#fff} .sentence{font-size:1.3rem;line-height:1.45;max-width:46ch;margin-top:22px}
 .textes{max-width:64ch} details{margin-bottom:8px} summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--rouge)}
 figure{margin:18px 0 0;max-width:420px} figcaption{font-size:.92rem;color:var(--doux)}
 #fiche nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px} #fiche nav button{flex:1}
@@ -62,14 +68,13 @@ svg text{font:600 13px "Alegreya Sans",sans-serif;fill:currentColor} figure svg,
 #partie{border-top:2px solid #5b88ba;padding-top:14px;min-height:6em;margin-top:14px} #partie strong{display:block;font-size:1.15rem}
 
 .legendes{background:var(--gueules);color:#fff} .legendes .lieu{color:#fff}
-#jeu{margin-top:26px;min-height:290px} .affirmation{font:600 clamp(2rem,7vw,3.3rem)/1.08 var(--titre);max-width:20em;margin:6px 0 0;text-wrap:balance} .verdict{font-size:1.15rem;margin-top:16px;max-width:52ch}
 .legendes button{background:var(--or);border-color:var(--or);color:var(--encre);min-width:120px}
 
 .pratique dl{display:grid;gap:22px 48px;margin:26px 0} dt{font-weight:700;color:var(--rouge);font-size:1.12rem} dd{margin:0;max-width:52ch}
 .pratique h3{font-size:1.7rem;margin-top:36px} .pratique ul{padding-left:20px} .pratique li{margin-bottom:4px} .note{color:var(--doux);max-width:68ch}
 
 @media(min-width:900px){
-  .vies{grid-template-columns:repeat(3,minmax(0,1fr))} .cle{margin-inline:0;padding:28px 32px} .noms{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #pieces{grid-template-columns:repeat(3,minmax(0,1fr))} .vies{grid-template-columns:repeat(3,minmax(0,1fr))} .cle{margin-inline:0;padding:28px 32px} .noms{grid-template-columns:repeat(5,minmax(0,1fr))}
   body{padding-bottom:0} .barre{position:sticky;inset:0 0 auto;justify-content:center} .barre a{flex:none;padding:14px 26px} html{scroll-padding-top:70px} #fiche{scroll-margin-top:74px}
   .visite{grid-template-columns:300px minmax(0,1fr);gap:48px} .choix{display:none} #liste{display:block}
   #liste h3{font-size:1.35rem;margin:16px 0 4px} #liste .niveau:first-child h3{margin-top:0} #liste ol{list-style:none;padding:0;margin:0}
