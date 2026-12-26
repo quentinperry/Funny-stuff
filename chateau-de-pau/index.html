@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5b91f">
-<meta name="description" content="Guide de visite interactif du château de Pau et de son musée national : 18 étapes, plan à travers les siècles, jeu et infos pratiques.">
+<meta name="description" content="Visitez le château de Pau comme une enquête : 18 indices pour démêler le vrai Henri IV de sa légende, plan à travers les siècles, audioguide et infos pratiques.">
 <title>Château de Pau, le guide de visite</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5b91f'/%3E%3Cpath d='M8 28V8h4v4h3V8h3v4h3V8h4v20z' fill='%23b0141e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,9 +16,9 @@
 <header class="accueil">
   <div class="haut">
     <h1>Château de Pau</h1>
-    <p>Un guide de poche pour visiter le lieu de naissance d'Henri IV, distinguer le vrai de la légende et ne pas rater la baignoire cachée.</p>
+    <p>Au deuxième étage, une carapace de tortue passe pour le berceau d'Henri IV. Des hommes ont risqué leur tête pour elle. Reste à savoir si un bébé y a jamais dormi.</p>
     <p class="statut" id="statut" aria-live="polite"></p>
-    <div class="actions"><a class="bouton" href="#visite">Commencer la visite</a><a href="#intro">Comprendre le château d'abord</a></div>
+    <div class="actions"><a class="bouton" href="#visite">Ouvrir l'enquête</a><a href="#intro">Le contexte d'abord</a></div>
   </div>
   <svg viewBox="0 0 1200 430" role="img" aria-label="La façade sud du château, le donjon de brique à droite, et les deux vaches du blason du Béarn au premier plan">
 <path d="M0 330C200 290 330 300 520 300S980 290 1200 322V430H0z" fill="#e39a12"/>
@@ -30,30 +30,30 @@
 <defs><g id="vache"><path d="M20 34C40 24 96 30 122 26C132 14 142 10 152 12L160 6L163 14C172 18 178 28 184 36C184 43 176 46 168 43C160 46 154 52 150 62C146 74 142 78 140 82L143 118H134L128 88L122 118H113L115 84C94 92 70 90 56 82L50 100L54 118H45L38 100L34 118H25L28 88C18 74 14 50 20 34Z" fill="#b0141e"/><path d="M64 84q8 12 18 1z" fill="#b0141e"/><path d="M21 36C8 40 10 62 12 84" fill="none" stroke="#b0141e" stroke-width="5" stroke-linecap="round"/><path d="M8 82l8 0-2 14-6-4z" fill="#b0141e"/><path d="M152 12C146 4 148-4 156-8M160 8C166 2 174 0 176-8" fill="none" stroke="#164a86" stroke-width="5" stroke-linecap="round"/><path d="M134 24C138 40 146 48 156 50" fill="none" stroke="#164a86" stroke-width="6"/><path d="M144 50h12l4 16h-20z" fill="#164a86"/><circle cx="165" cy="25" r="2.6" fill="#f5b91f"/></g></defs><use href="#vache" transform="translate(330 292) scale(1.05)"/><use href="#vache" transform="translate(600 302) scale(1.05)"/>
 </svg>
 </header>
-<nav class="barre" aria-label="Sections"><a href="#intro">Intro</a><a href="#visite">Visite</a><a href="#siecles">Plan</a><a href="#legendes">Jeu</a><a href="#pratique">Pratique</a></nav>
+<nav class="barre" aria-label="Sections"><a href="#intro">Intro</a><a href="#visite">Visite</a><a href="#siecles">Plan</a><a href="#dossier">Dossier</a><a href="#pratique">Pratique</a></nav>
 <main>
 <section id="intro" class="contexte"><div class="large">
-  <h2>Un château, trois vies</h2>
-  <p class="chapeau">On vient à Pau pour Henri IV. On y découvre surtout comment un petit État des Pyrénées a donné un roi à la France, puis comment la France a transformé sa maison natale en lieu de mémoire.</p>
+  <h2>Ce château sait très bien raconter des histoires</h2>
+  <p class="chapeau">Un petit État des Pyrénées y a donné un roi à la France. Puis la France a transformé la maison natale de ce roi en théâtre de sa légende. Certaines pièces sont vraies, d'autres sont d'admirables mises en scène. Toutes sont présentées avec le même aplomb.</p>
   <div class="vies">
-    <div><h3>La forteresse</h3><p class="lieu">Du XIIe au XVe siècle</p><p>Le Béarn est coincé entre de puissants voisins et tient à son indépendance. En 1347, en pleine guerre de Cent Ans, Gaston Fébus refuse de prendre parti pour le roi de France. Son donjon de brique affiche cette fierté.</p></div>
-    <div><h3>Le palais</h3><p class="lieu">XVIe siècle</p><p>Chassés de Pampelune par l'Espagne en 1512, les rois de Navarre se replient à Pau. Leur château devient une cour de la Renaissance, avec Marguerite d'Angoulême, puis un foyer protestant sous Jeanne d'Albret. Henri y naît en 1553.</p></div>
-    <div><h3>Le lieu de mémoire</h3><p class="lieu">XIXe siècle</p><p>La Révolution épargne le château par égard pour Henri IV. Louis-Philippe, puis Napoléon III le restaurent et le remeublent : se rattacher au « bon roi Henri », c'est aussi servir leur propre image.</p></div>
+    <div><h3>D'abord, une forteresse</h3><p class="lieu">Du XIIe au XVe siècle</p><p>En pleine guerre de Cent Ans, le roi de France réclame le soutien de Gaston Fébus. Réponse, en substance : pour le Béarn, je n'obéis à personne. Son donjon de brique dit la même chose, en plus haut.</p></div>
+    <div><h3>Puis un palais</h3><p class="lieu">XVIe siècle</p><p>L'Espagne chasse les rois de Navarre de Pampelune en 1512. Repliés à Pau, ils y tiennent une cour brillante. On y écrit, on y change de religion et, une nuit de décembre 1553, on y attend un héritier.</p></div>
+    <div><h3>Enfin, un théâtre</h3><p class="lieu">XIXe siècle</p><p>La Révolution a coupé la tête d'un roi. Pour redevenir aimable, la monarchie a besoin d'un ancêtre populaire. Louis-Philippe, puis Napoléon III refont le château autour du « bon roi Henri ».</p></div>
   </div>
-  <div class="cle"><h3>La clé de la visite</h3><p>Ne cherchez pas un intérieur du XVIe siècle resté intact. La plupart des décors montrent la Renaissance telle que le XIXe siècle la rêvait. C'est ce qui fait l'intérêt du lieu : dans chaque salle, demandez-vous si vous regardez l'époque d'Henri IV ou sa légende.</p></div>
+  <div class="cle"><h3>Votre mission</h3><p>À chaque étape, faites un pari avant de lire la réponse. Vous gagnez un indice : solide, douteux ou fabriqué. À la fin, une seule question : qui a inventé le bon roi Henri ?</p></div>
   <h3>Cinq noms à retenir</h3>
   <dl class="noms">
-    <div><dt>Gaston Fébus</dt><dd>1331-1391. Comte de Foix et seigneur du Béarn, bâtisseur du donjon.</dd></div>
-    <div><dt>Marguerite d'Angoulême</dt><dd>1492-1549. Sœur de François Ier, écrivaine, grand-mère d'Henri IV.</dd></div>
-    <div><dt>Jeanne d'Albret</dt><dd>1528-1572. Sa fille, reine de Navarre, qui rend le Béarn protestant.</dd></div>
-    <div><dt>Henri IV</dt><dd>1553-1610. Son fils, roi de Navarre, puis de France.</dd></div>
-    <div><dt>Louis-Philippe</dt><dd>1773-1850. Roi des Français, à l'origine de la grande restauration.</dd></div>
+    <div><dt>Gaston Fébus</dt><dd>1331-1391. Le prince soleil avant l'heure. Il signe son donjon.</dd></div>
+    <div><dt>Marguerite d'Angoulême</dt><dd>1492-1549. La grand-mère d'Henri IV. Ses contes font encore rougir.</dd></div>
+    <div><dt>Jeanne d'Albret</dt><dd>1528-1572. Sa fille. Elle accouche en chantant, dit-on, et rend le Béarn protestant.</dd></div>
+    <div><dt>Henri IV</dt><dd>1553-1610. Le fils de Jeanne. Votre principal suspect.</dd></div>
+    <div><dt>Louis-Philippe</dt><dd>1773-1850. Le roi restaurateur. Décorateur de génie ou faussaire ?</dd></div>
   </dl>
-  <div class="actions"><a class="bouton" href="#visite">Passer à la première étape</a></div>
+  <div class="actions"><a class="bouton" href="#visite">Chercher le premier indice</a></div>
 </div></section>
 <section id="visite"><div class="large">
-  <h2>La visite en 18 étapes</h2>
-  <p class="intro">Le musée se découvre avec un guide, en une heure environ. Cette page suit l'ordre habituel des salles, qui peut varier selon les jours.</p>
+  <h2>Dix-huit salles, dix-huit indices</h2>
+  <p class="intro">Pariez d'abord, lisez ensuite. L'ordre suit la visite guidée habituelle, qui peut varier selon les jours : piochez librement.</p>
   <div class="reglages">
     <fieldset aria-label="Version du guide"><label><input type="radio" name="mode" value="adulte"><span>Adultes</span></label><label><input type="radio" name="mode" value="enfant"><span>Enfants</span></label></fieldset>
     <div class="avance"><div id="jauge"><i></i></div><span id="compte" aria-live="polite"></span><button type="button" id="raz">Tout effacer</button></div>
@@ -61,7 +61,7 @@
   <div class="visite"><div><label class="choix"><span class="lieu">Aller à une étape</span><select id="choix"></select></label><ol id="liste"></ol></div><article id="fiche"></article></div>
 </div></section>
 <section id="siecles" class="siecles"><div class="large">
-  <h2>Sept siècles de chantier</h2>
+  <h2>Regardez-le grandir</h2>
   <p class="intro">Faites glisser le curseur : ce qui vient d'être construit apparaît en or.</p>
   <div class="grille"><div id="grandplan"></div><div>
     <p id="an"></p><p id="epoque" aria-live="polite"></p>
@@ -70,7 +70,7 @@
   </div></div>
   <p>Plan schématique, sans échelle.</p>
 </div></section>
-<section id="legendes" class="legendes"><div class="large"><h2>Vrai ou légende ?</h2><div id="jeu" aria-live="polite"></div></div></section>
+<section id="dossier" class="legendes"><div class="large"><h2>Qui a inventé le bon roi Henri ?</h2><p class="intro">Vos indices se rangent ici à mesure que vous avancez.</p><div id="pieces"></div><h3>Votre verdict</h3><div id="verdict" aria-live="polite"></div></div></section>
 <section id="pratique" class="pratique"><div class="large">
   <h2>Avant de venir</h2>
   <dl>
@@ -85,6 +85,9 @@
   </dl>
   <h3>Sources</h3>
   <ul>
+    <li><a href="https://chateau-pau.fr/la-chambre-natale-dhenri-iv">Le récit de la naissance</a> et <a href="https://chateau-pau.fr/collection/objet/carapace-de-tortue-berceau-legendaire-dhenri-iv">la carapace</a>, musée national du château de Pau</li>
+    <li><a href="https://fr.wikipedia.org/wiki/H%C3%B4tel_Bourdier_de_Beauregard">La cachette de 1793</a>, Wikipédia</li>
+    <li><a href="https://www.herodote.net/Un_chevalier_dans_la_guerre_de_Cent_Ans-synthese-2832.php">Gaston Fébus</a>, Herodote.net</li>
     <li><a href="https://chateau-pau.fr/les-salles-du-chateau">Les salles</a>, <a href="https://chateau-pau.fr/grandes-dates">les grandes dates</a> et <a href="https://chateau-pau.fr/histoire-du-parc-et-des-jardins">les jardins</a>, musée national du château de Pau</li>
     <li><a href="https://www.tourismepau.com/offres/musee-national-et-domaine-du-chateau-de-pau-pau-fr-4905041/">Horaires et tarifs</a>, office de tourisme de Pau</li>
     <li><a href="https://fr.wikipedia.org/wiki/Ch%C3%A2teau_de_Pau">Château de Pau</a>, Wikipédia</li>

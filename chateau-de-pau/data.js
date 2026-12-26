@@ -105,13 +105,125 @@ const FICHES = {
   cour: ["Cour d'honneur", "Décor Renaissance. Accès libre et gratuit."]
 };
 
-const LEGENDES = [
-  ["Henri IV a dormi dans la carapace de tortue.", false, "Aucune preuve. Le musée parle lui-même de berceau « légendaire »."],
-  ["Une carapace a été brûlée en public en 1793.", true, "Mais pas la bonne : l'original avait été échangé la veille."],
-  ["Jeanne d'Albret dormait dans la chambre qui porte son nom.", false, "La pièce a été recréée au XIXe siècle, bien après elle."],
-  ["Henri IV est né dans la chambre où l'on montre son berceau.", false, "Sans doute à l'étage du dessous, dans l'actuel salon de famille."],
-  ["Une baignoire se cache sous une banquette.", true, "Elle est en marbre des Pyrénées, chez l'Impératrice."],
-  ["L'une des deux tours jumelles est une copie.", true, "La tour Louis-Philippe imite la tour Mazères, avec sept siècles d'écart."],
-  ["Gaston Fébus a signé son donjon.", true, "« Febus me fe » : Fébus m'a fait."],
-  ["L'édit de Nantes s'appliquait aussi à Pau.", false, "Le Béarn, encore souverain, reçut un édit distinct en 1599."]
+// L'enquête : une accroche, un pari, une révélation, un défi pour l'œil, une pièce au dossier.
+// pari = [question, choix, indice du bon choix]. camp = "vrai", "trouble" ou "fabrique".
+// Les champs voir/recit/enfant des étapes restent la source de l'audioguide (generate-audio.mjs).
+const ENQUETE = {
+  portique: {
+    accroche: "Vous n'êtes pas encore entré que le château vous a déjà menti.",
+    pari: ["Une seule de ces trois choses date du Moyen Âge. Laquelle ?", ["Les arcades blanches", "La tour de droite", "La grosse tour de brique"], 2],
+    scene: "Les arcades et la tour de droite sortent d'un chantier du Second Empire. Le donjon, lui, est bien du XIVe siècle, et son bâtisseur vaut un roman. Gaston Fébus se choisit un surnom de dieu solaire et écrit un célèbre traité de chasse. En 1380, il aurait tué son fils unique, mêlé à un complot pour l'empoisonner. Il signe pourtant ses murs avec le sourire : « Febus me fe », Fébus m'a fait.",
+    oeil: "Placez-vous face aux arcades. À gauche, 1380. À droite, le temps de Napoléon III. Votre regard vient de franchir cinq siècles.",
+    piece: ["Le donjon signé Fébus", "vrai"], suite: "Dans la cour, une princesse aux lectures peu sages vous attend." },
+  cour: {
+    accroche: "L'une des femmes les plus savantes d'Europe s'installe dans une forteresse. Les murs vont s'en souvenir.",
+    pari: ["Marguerite d'Angoulême a écrit un livre célèbre. De quoi y parle-t-on surtout ?", ["De la guerre et de ses ruses", "D'amants, de maris trompés et de moines douteux", "Des plantes qui guérissent"], 1],
+    scene: "Dans L'Heptaméron, des voyageurs bloqués dans les Pyrénées tuent le temps en se racontant des histoires, souvent très lestes. L'autrice est la sœur de François Ier et la grand-mère d'Henri IV. Avec son mari Henri d'Albret, elle fait percer et sculpter cette cour. La forteresse apprend les bonnes manières.",
+    oeil: "Choisissez un visage sculpté. Donnez-lui un nom, un métier et un secret. Marguerite aurait fait pareil.",
+    piece: ["La cour de Marguerite, restaurée depuis", "vrai"], suite: "Avant les salons, passons par l'endroit où tout le monde avait chaud." },
+  cuisines: {
+    accroche: "Profitez de cette salle : ici, les murs disent la vérité. Cela ne va pas durer.",
+    pari: ["D'après la tradition, quel animal entier tenait dans ces cheminées ?", ["Un mouton", "Un sanglier", "Un bœuf"], 2],
+    scene: "Un bœuf entier, dit-on. Les voûtes et les cheminées sont celles du XVIe siècle : peu de salles du château peuvent en dire autant. Imaginez la fumée, les cris, la graisse, et deux étages plus haut, une princesse qui écrit.",
+    oeil: "Sur la maquette, trouvez deux tours qui se ressemblent un peu trop. L'une copie l'autre.",
+    piece: ["Les voûtes des cuisines", "vrai"], suite: "À côté, deux grands hommes montent la garde. Ils sont étonnamment légers." },
+  officiers: {
+    accroche: "Henri IV et son ministre Sully vous toisent. Approchez : quelque chose cloche.",
+    pari: ["De quoi ces statues sont-elles faites ?", ["De marbre", "De papier moulé", "De bois peint"], 1],
+    scene: "C'est du carton-pierre, une pâte à papier moulée qui joue la comédie de la pierre. Nous sommes sous Louis-Philippe, trois siècles après la naissance du roi. On veut du Henri IV dans son château natal, alors on en fabrique. Voici le premier indice sérieux de votre enquête : le bon roi est aussi un décor.",
+    oeil: "Regardez la voûte, puis les statues. L'une a connu le XVIe siècle, les autres l'imitent.",
+    piece: ["Le roi en carton-pierre", "fabrique"], suite: "La porte suivante ouvre sur une table immense et sur la fin d'un pays." },
+  couverts: {
+    accroche: "On admire la table. On oublie qu'un pays a disparu ici.",
+    pari: ["En octobre 1620, pourquoi Louis XIII arrive-t-il à Pau avec une armée ?", ["Pour fêter la mémoire de son père", "Pour mettre fin à l'indépendance du Béarn", "Pour attaquer l'Espagne"], 1],
+    scene: "Le fils d'Henri IV entre en armes dans la ville natale de son père. Le 19 octobre, il jure de respecter les coutumes du Béarn. Le 20, il fait enregistrer son union à la France. Puis il repart avec des tableaux et des objets du château. La tradition situe la signature dans cette salle, bien avant qu'on y dresse cent couverts.",
+    oeil: "Au fond, saluez l'Henri IV de marbre. Il fut commandé en 1605, du vivant du roi. Tous les autres, ou presque, l'ont inventé après coup.",
+    piece: ["Le marbre commandé en 1605", "vrai"], suite: "Levez les yeux dans l'escalier : un couple y a laissé ses initiales." },
+  escalier: {
+    accroche: "Des H et des M partout, noués ensemble. Une histoire d'amour ou de pouvoir ?",
+    pari: ["Qui se cache derrière ces deux lettres ?", ["Henri IV et Marie de Médicis", "Honneur et Majesté", "Henri d'Albret et Marguerite d'Angoulême"], 2],
+    scene: "Le piège était tentant, mais Henri IV n'est pas encore né. Ce sont ses grands-parents qui signent. Leur escalier fait sensation : au lieu de tourner dans une tour étroite, il monte tout droit, à la mode italienne. On ne grimpe plus, on fait son entrée.",
+    oeil: "Suivez la frise et trouvez les liens qui attachent le H au M.",
+    piece: ["Les initiales H et M", "vrai"], suite: "En haut, on va vous faire attendre. C'est voulu." },
+  attente: {
+    accroche: "Cette pièce est une moitié. Où est passée l'autre ?",
+    pari: ["Avant d'être coupée en deux, qu'était cette salle ?", ["Une chapelle", "Une salle du trône", "Un arsenal"], 1],
+    scene: "Vous êtes dans la salle du trône des rois de Navarre, tranchée par une cloison au XIXe siècle. Étranges souverains : l'Espagne leur a pris Pampelune en 1512, il leur reste le titre, quelques terres et ce château. Quand on a perdu son royaume, on soigne son trône.",
+    oeil: "Gardez les dimensions de la pièce en tête. Ajoutez-lui la suivante : vous aurez la vraie salle.",
+    piece: ["Le salon né d'une cloison", "fabrique"], suite: "Derrière la cloison : un bébé de trois mois et beaucoup d'or." },
+  salon: {
+    accroche: "Mars 1554. On baptise ici un bébé de trois mois. Personne ne parierait sur lui comme roi de France.",
+    pari: ["Combien de rois devront mourir avant que la couronne de France lui revienne ?", ["Un seul", "Deux", "Quatre"], 2],
+    scene: "Henri II, puis ses trois fils, François II, Charles IX et Henri III, morts sans héritier légitime. Il faudra trente-cinq ans. De la salle du baptême, il reste surtout la cheminée, elle-même refaite. L'or du plafond et les lustres prévus pour Versailles appartiennent au XIXe siècle.",
+    oeil: "Cherchez l'enfant roi en bronze. Ce qu'il tient n'est pas un jouet.",
+    piece: ["La cheminée du baptême, refaite", "trouble"], suite: "La pièce suivante est la plus importante du château. Rien ne le signale." },
+  famille: {
+    accroche: "Nuit du 12 au 13 décembre 1553. Un vieux roi attend, un coffret d'or à la main.",
+    pari: ["Que demande-t-il à sa fille Jeanne en échange du coffret ?", ["De renoncer à son mari", "De chanter pendant l'accouchement", "D'appeler l'enfant Henri"], 1],
+    scene: "Il veut qu'elle chante, pour ne pas lui faire « une pleureuse ni un enfant rechigné ». L'enfant naît. Le grand-père tend le coffret, garde la clé et emporte le bébé dans sa robe : « Voilà qui est à vous, ma fille, mais ceci est à moi. » Suivent l'ail et le jurançon sur les lèvres. Trop beau ? Le récit paraît en 1605, écrit par l'historiographe d'Henri IV. La légende commence du vivant du roi.",
+    oeil: "Oubliez les fauteuils. Replacez dans ce salon le froid, les chants et le vieil homme qui s'enfuit avec le nouveau-né.",
+    piece: ["Le récit de la naissance", "trouble"], suite: "Le même château a servi de prison. On vous raconte à côté." },
+  empereur: {
+    accroche: "Un château de roi, une chambre d'empereur et, la même année qu'une révolution, un prisonnier.",
+    pari: ["Qui fut retenu au château en 1848, avec une centaine de proches ?", ["Le roi Louis-Philippe", "L'émir Abd el-Kader", "Un prétendant au trône d'Espagne"], 1],
+    scene: "Le chef de la résistance algérienne s'était rendu contre la promesse de partir en Orient. La France ne tient pas parole et l'enferme à Pau d'avril à novembre 1848, puis à Amboise. Entre-temps, Louis-Philippe, qui venait de restaurer ce château, a perdu son trône. Celui qui libère l'émir en 1852 devient Napoléon III quelques semaines plus tard. Vous êtes dans sa chambre.",
+    oeil: "Choisissez un tiroir du cabinet espagnol. Lequel prendriez-vous pour cacher une lettre ?",
+    piece: ["Le décor de la chambre impériale", "fabrique"], suite: "Une baignoire se cache dans l'appartement voisin." },
+  imperatrice: {
+    accroche: "Il y a une baignoire dans cet appartement. Vous êtes peut-être passé devant.",
+    pari: ["Où l'a-t-on dissimulée ?", ["Derrière un miroir", "Derrière une tapisserie", "Sous une banquette"], 2],
+    scene: "On tire la banquette et le marbre des Pyrénées apparaît. Le confort moderne existe, mais il ne faut surtout pas qu'il se voie. L'appartement avait été préparé pour la reine Marie-Amélie, qui n'est jamais venue. Eugénie, l'impératrice, s'y est arrêtée deux fois. Beaucoup de luxe pour très peu de nuits.",
+    oeil: "Cherchez d'autres objets de toilette. Que révèlent-ils que les grands salons taisent ?",
+    piece: ["La baignoire escamotée", "fabrique"], suite: "Dans une ancienne chambre de domestique, on fabrique un héros." },
+  peintures: {
+    accroche: "Comment rend-on un roi sympathique deux siècles après sa mort ?",
+    pari: ["En 1814, les Bourbons retrouvent le trône. Pourquoi ressortent-ils Henri IV ?", ["C'est le plus aimé de leurs ancêtres", "On vient de retrouver ses mémoires", "Le pape vient de le déclarer saint"], 0],
+    scene: "Après la guillotine, il leur faut un ancêtre que presque tout le monde aime. Même la Révolution l'avait fêté : le 14 juillet 1790, sa carapace trônait à Pau sur l'autel de la Patrie. Les peintres font le reste. Finies les batailles, voici le roi en père tendre, le roi en bon voisin. Le procédé vous rappelle peut-être quelque chose.",
+    oeil: "Trouvez le tableau le plus attendrissant. Demandez-vous ensuite à qui il rend service.",
+    piece: ["Le bon roi des peintres", "fabrique"], suite: "Deuxième étage : la famille au complet, belle-mère comprise." },
+  bourbon: {
+    accroche: "Le père, la mère et la belle-mère. Le repas de famille le plus dangereux du XVIe siècle.",
+    pari: ["Jeanne d'Albret meurt deux mois avant le mariage de son fils. Que murmure-t-on ?", ["Qu'elle s'est enfuie en Angleterre", "Que Catherine de Médicis l'a empoisonnée", "Que son fils l'a enfermée"], 1],
+    scene: "La rumeur parle de gants empoisonnés. Rien ne l'a jamais prouvé, et la maladie suffit à expliquer sa mort. La suite, elle, est bien réelle : Henri le protestant épouse Marguerite, la fille de Catherine, le 18 août 1572. Moins d'une semaine plus tard, c'est la Saint-Barthélemy. Le jeune marié sauve sa vie en se faisant catholique.",
+    oeil: "Lequel de ces visages vous inspirerait confiance ? Décidez avant de lire les noms.",
+    piece: ["Les gants empoisonnés", "trouble"], suite: "Il s'en sort. Le reste de sa vie est accroché dans la salle d'à côté." },
+  vasselot: {
+    accroche: "Il change de religion, assiège sa future capitale et collectionne les maîtresses. On l'appelle « le bon roi ».",
+    pari: ["« Paris vaut bien une messe » : Henri IV l'a-t-il dit ?", ["Oui, le jour de sa conversion", "Oui, à Sully, en privé", "Rien ne le prouve"], 2],
+    scene: "Aucun témoin sûr ne l'a entendu. La poule au pot du dimanche ? Le récit s'impose bien après sa mort. Restent les actes : la conversion de 1593, l'édit de Nantes de 1598, le couteau de Ravaillac le 14 mai 1610. Il avait échappé à d'autres attentats. Mourir assassiné achève d'en faire une légende.",
+    oeil: "Suivez-le de tableau en tableau. À quel moment l'homme devient-il un personnage ?",
+    piece: ["« Paris vaut bien une messe »", "trouble"], suite: "La chambre suivante porte un nom. C'est son premier mensonge." },
+  jeanne: {
+    accroche: "La chambre de Jeanne d'Albret, où Jeanne d'Albret n'a jamais dormi.",
+    pari: ["Quel détail rend le lit « de Jeanne » très suspect ?", ["Une Vierge sculptée, chez une reine protestante", "Il est trop court pour un adulte", "Il porte les armes de l'Espagne"], 0],
+    scene: "Jeanne a fait du Béarn un pays protestant : une Vierge sur son lit, voilà qui détonne. L'explication est simple. Le lit porte la date de 1562, mais on l'a remonté au XIXe siècle avec des morceaux plus anciens, et la pièce a été recréée autour. Pas tout à fait un faux, donc : un collage, fait par des gens qui rêvaient très fort au passé.",
+    oeil: "Trouvez la vache du Béarn sur la façade du lit.",
+    piece: ["Le lit daté de 1562", "fabrique"], suite: "Dernière salle du musée. La pièce à conviction vous attend." },
+  roi: {
+    accroche: "1er mai 1793, en pleine Terreur. Sur une place de Pau, on brûle le berceau d'Henri IV.",
+    pari: ["Qu'est-ce qui part vraiment en fumée ?", ["Le berceau du roi", "Une autre carapace, échangée la veille", "Un simple panier couvert d'un drap"], 1],
+    scene: "La nuit précédente, le commandant du château et ses complices ont fait l'échange. Un collectionneur, Beauregard, a sacrifié la tortue de son cabinet de curiosités. L'originale dort cachée dans la charpente de sa maison et ne ressort qu'en 1814. Beau geste. Mais voici le dernier rebondissement : en 1561, elle figure dans le trésor du château. Et c'est seulement en 1776 qu'un livre la présente comme une évidence : le berceau du roi. Des hommes ont risqué gros pour un objet qui n'a peut-être jamais bercé personne.",
+    oeil: "Retirez en pensée les lances, les drapeaux et le panache. Que reste-t-il ? Une carapace, et l'envie d'y croire.",
+    piece: ["La carapace de tortue", "trouble"], suite: "Sortez prendre l'air. Il reste deux indices, puis le verdict." },
+  jardins: {
+    accroche: "Retournez-vous vers la façade. Un dernier mensonge se tient debout devant vous.",
+    pari: ["Des deux tours jumelles, combien datent du Moyen Âge ?", ["Aucune", "Une seule", "Les deux"], 1],
+    scene: "La tour Mazères est du XIIe siècle. Sa jumelle fut bâtie sous Louis-Philippe, par goût de la symétrie : sept siècles les séparent. Le jardin joue au même jeu, avec ses parterres modernes à la mode Renaissance. Le vrai jardin de 1418, décrit par un voyageur, servait à nourrir et à soigner.",
+    oeil: "Comparez les deux tours. Laquelle vous paraît la copie ? Le plan, plus bas, vous départagera.",
+    piece: ["La fausse tour jumelle", "fabrique"], suite: "Le parc doit la vie à des habitants têtus et à un scarabée." },
+  parc: {
+    accroche: "Ce parc a failli être vendu à la découpe. Devinez qui l'a sauvé.",
+    pari: ["En 1796, le domaine est mis en vente. Que font des habitants de Pau ?", ["Ils se cotisent pour l'acheter", "Ils occupent les lieux", "Ils écrivent à Bonaparte"], 0],
+    scene: "Une centaine de citoyens créent une société, achètent le parc et le gardent ouvert à tous. En 1815, ils l'offrent au roi à une condition : qu'il reste public. Vous marchez sur leur promesse. Depuis 2001, un autre habitant veille sur les vieux chênes creux : le pique-prune, un scarabée protégé.",
+    oeil: "Trouvez Gaston Fébus en marbre. A-t-il l'air d'un poète, d'un chasseur ou d'un père terrible ?",
+    piece: ["Le parc sauvé par les Palois", "vrai"], suite: "Votre dossier est complet. Il est temps de rendre un verdict." }
+};
+
+const CAMPS = { vrai: "Solide", trouble: "Rien n'est sûr", fabrique: "Refait ou inventé plus tard" };
+
+const VERDICTS = [
+  ["Henri IV lui-même", "Vous avez un bon dossier. Le récit officiel de sa naissance paraît en 1605, sous la plume de son historiographe. Il savait très bien raconter son histoire."],
+  ["Les rois du XIXe siècle", "Les décors plaident pour vous. Louis XVIII fait habiller la carapace, Louis-Philippe refait le château autour d'elle. Chacun s'offre un ancêtre populaire."],
+  ["Les Palois", "L'hypothèse la plus touchante. Ce sont eux qui sortent la carapace en 1790, l'échangent en 1793 et rachètent le parc en 1796. Sans leur attachement, il n'y aurait rien à visiter."],
+  ["Nous, les visiteurs", "Difficile de vous contredire. On sait que rien ne prouve l'histoire du berceau, et on monte quand même deux étages pour le voir."]
 ];
