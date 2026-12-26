@@ -1,0 +1,76 @@
+/* Couleurs des armes du Béarn : d'or, à deux vaches de gueules, clarinées d'azur. */
+:root{color-scheme:light dark;--or:#f5b91f;--gueules:#b0141e;--azur:#164a86;--brique:#c4572f;--encre:#1a1614;
+  --fond:light-dark(#fff,#17191f);--texte:light-dark(#1a1614,#f3eee6);--doux:light-dark(#5b524c,#b9b2a8);--trait:light-dark(#d9d3cc,#3b3e48);--rouge:light-dark(#b0141e,#ff8a80);
+  --titre:"Grenze Gotisch","Iowan Old Style",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.55 "Alegreya Sans","Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--titre);font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.3rem,7vw,3.4rem)} h4{margin:18px 0 2px;font-size:1rem;color:var(--rouge)} p{margin:0 0 .7em}
+a{color:inherit;text-underline-offset:3px}
+button,select{font:inherit;font-weight:700;min-height:46px;border-radius:4px;border:2px solid var(--gueules);padding:8px 18px;cursor:pointer}
+button{background:var(--gueules);color:#fff} button.second{background:none;color:var(--texte);border-color:var(--trait)} button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid light-dark(#164a86,#8fc0ff);outline-offset:3px} [tabindex="-1"]:focus{outline:none}
+.large{max-width:1180px;margin:auto;padding:64px 20px} .intro{max-width:60ch;margin-top:10px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.lieu{margin:0;font-size:1rem;color:var(--doux)}
+
+.accueil{background:var(--or);color:var(--encre);overflow:hidden}
+.accueil .haut{max-width:1180px;margin:auto;padding:36px 20px 0}
+.accueil h1{font-size:clamp(3.4rem,14vw,7.5rem);line-height:.85;font-weight:700}
+.accueil .haut p{max-width:46ch;font-size:1.12rem;margin:14px 0 0}
+.accueil .statut{font-size:1rem} .accueil .actions{align-items:center}
+.accueil .actions a.bouton{background:var(--gueules);color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:4px}
+.accueil :focus-visible{outline-color:#164a86}
+.accueil svg{display:block;width:max(100%,680px);margin-left:50%;transform:translateX(-50%)}
+
+.barre{position:fixed;inset:auto 0 0;z-index:5;display:flex;background:var(--encre);padding-bottom:env(safe-area-inset-bottom)}
+.barre a{flex:1;color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:16px 2px;font-size:1rem}
+.barre a:hover{background:var(--gueules)}
+
+.reglages{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;margin:22px 0}
+fieldset{border:0;padding:0;margin:0;display:flex} fieldset label{position:relative;cursor:pointer}
+fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+fieldset span{display:block;padding:10px 18px;border:2px solid var(--trait);font-weight:700} fieldset label+label span{margin-left:-2px}
+fieldset input:checked+span{background:var(--or);color:var(--encre);border-color:var(--or)} fieldset input:focus-visible+span{outline:3px solid light-dark(#164a86,#8fc0ff);outline-offset:2px}
+.avance{flex:1 1 220px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center} #jauge{flex:1 1 100%;height:8px;background:var(--trait)} #jauge i{display:block;height:100%;background:var(--gueules);transition:width .3s}
+#raz{background:none;border:0;color:var(--doux);min-height:0;padding:4px;text-decoration:underline;font-weight:400}
+.visite{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+#choix{width:100%;background:var(--fond);color:var(--texte);border-color:var(--trait);font-size:1.05rem}
+#liste{display:none;list-style:none;margin:0;padding:0}
+#fiche{border-top:6px solid var(--gueules);padding-top:18px;scroll-margin-top:14px}
+#fiche header{display:flex;gap:16px;align-items:center} #fiche h3{font-size:clamp(1.9rem,6vw,2.7rem)}
+.icone{flex:none;width:76px;height:76px;padding:11px;background:var(--or)} .icone path{fill:none;stroke:#b0141e;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.voir,.question{font-size:1.22rem;line-height:1.4} .question{font-size:1.45rem;margin-top:18px;font-weight:700}
+.textes{max-width:64ch} details{margin-bottom:8px} summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--rouge)}
+figure{margin:18px 0 0;max-width:420px} figcaption{font-size:.92rem;color:var(--doux)}
+#fiche nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px} #fiche nav button{flex:1}
+svg text{font:600 13px "Alegreya Sans",sans-serif;fill:currentColor} figure svg,#grandplan svg{display:block;width:100%}
+.terre{fill:light-dark(#efebe5,#262932)} .partie{fill:light-dark(#8c8580,#7d7f8a);stroke:var(--fond);stroke-width:2} .partie.cour{fill:light-dark(#fff,#363a46)} .partie.donjon{fill:var(--brique)} .jardin{fill:light-dark(#a9b98a,#5e7048)}
+.repere circle{fill:var(--gueules);opacity:.28} .repere .coeur{opacity:1;stroke:#fff;stroke-width:2} .nord-f{fill:currentColor}
+
+.siecles{background:var(--azur);color:#fff} .siecles :focus-visible,.legendes :focus-visible{outline-color:#f5b91f}
+.siecles .grille{display:grid;gap:24px;margin-top:20px}
+#grandplan .terre{fill:#0f3868} #grandplan .partie{fill:#b9cce2;stroke:#0f3868;cursor:pointer;transition:fill .25s} #grandplan .cour{fill:#2a62a3} #grandplan .donjon{fill:#e08a66} #grandplan .jardin{fill:#3f7a68} #grandplan .neuf{fill:var(--or)} #grandplan .choisi{stroke:#fff;stroke-width:4}
+#an{font:600 clamp(2.4rem,8vw,3.6rem)/1 var(--titre);color:var(--or);margin:0 0 10px} #epoque{min-height:7.8em;font-size:1.1rem}
+#curseur{width:100%;height:44px;accent-color:var(--or);margin:0;cursor:pointer} .bornes{display:flex;justify-content:space-between}
+#partie{border-top:2px solid #5b88ba;padding-top:14px;min-height:6em;margin-top:14px} #partie strong{display:block;font-size:1.15rem}
+
+.legendes{background:var(--gueules);color:#fff} .legendes .lieu{color:#fff}
+#jeu{margin-top:26px;min-height:290px} .affirmation{font:600 clamp(2rem,7vw,3.3rem)/1.08 var(--titre);max-width:20em;margin:6px 0 0;text-wrap:balance} .verdict{font-size:1.15rem;margin-top:16px;max-width:52ch}
+.legendes button{background:var(--or);border-color:var(--or);color:var(--encre);min-width:120px}
+
+.pratique dl{display:grid;gap:22px 48px;margin:26px 0} dt{font-weight:700;color:var(--rouge);font-size:1.12rem} dd{margin:0;max-width:52ch}
+.pratique h3{font-size:1.7rem;margin-top:36px} .pratique ul{padding-left:20px} .pratique li{margin-bottom:4px} .note{color:var(--doux);max-width:68ch}
+
+@media(min-width:900px){
+  body{padding-bottom:0} .barre{position:sticky;inset:0 0 auto;justify-content:center} .barre a{flex:none;padding:14px 26px} html{scroll-padding-top:70px} #fiche{scroll-margin-top:74px}
+  .visite{grid-template-columns:300px minmax(0,1fr);gap:48px} .choix{display:none} #liste{display:block}
+  #liste h3{font-size:1.35rem;margin:16px 0 4px} #liste .niveau:first-child h3{margin-top:0} #liste ol{list-style:none;padding:0;margin:0}
+  #liste button{display:flex;gap:10px;width:100%;text-align:left;background:none;color:inherit;border:0;padding:7px 8px;min-height:38px;font-weight:500;line-height:1.25;align-items:baseline}
+  #liste button:hover{background:light-dark(#efebe5,#262932)} #liste [aria-current]{background:var(--or)!important;color:var(--encre);font-weight:700}
+  .num{width:1.4em;text-align:right;flex:none} .vu{margin-left:auto;font-size:.88rem;opacity:.75}
+  .corps{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px} .siecles .grille{grid-template-columns:1.15fr 1fr;gap:56px;align-items:center} .pratique dl{grid-template-columns:1fr 1fr}
+  #fiche nav{max-width:340px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
