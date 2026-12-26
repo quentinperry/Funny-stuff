@@ -1,5 +1,5 @@
 // Réseau d'abord, copie locale en secours : le guide reste lisible derrière les murs épais.
-const CACHE = "chateau-de-pau-v1";
+const CACHE = "chateau-de-pau-v2";
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "style.css", "data.js", "app.js"])).then(() => self.skipWaiting()));
 });
