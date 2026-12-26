@@ -62,23 +62,53 @@ const ICONES = {
 };
 const icone = n => `<svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><path d="${ICONES[n]}"/></svg>`;
 
-/* ---------- Visite ---------- */
+/* ---------- État ---------- */
+const ECRANS = ["accueil", "visite", "plan", "dossier", "infos"];
+const ANCIENS = { intro: "accueil", siecles: "plan", pratique: "infos" };
 let paris = stock.lire("paris", {});
 let vus = new Set(stock.lire("vus", []));
 let mode = stock.lire("mode", "adulte");
-let actif = Math.max(0, ETAPES.findIndex(e => e.id === (location.hash.slice(1) || stock.lire("etape", ""))));
-const voix = "speechSynthesis" in window;
-let audio = null;
+let actif = Math.max(0, ETAPES.findIndex(e => e.id === stock.lire("etape", "")));
+let ecran = "";
+const revele = e => mode === "enfant" ? vus.has(e.id) : paris[e.id] !== undefined;
 
-function dessinerListe() {
-  $("#liste").innerHTML = NIVEAUX.map((n, i) => `<li class="niveau"><h3>${n}</h3><ol>${ETAPES.map((e, k) => e.n !== i ? "" :
-    `<li><button type="button" data-k="${k}" ${k === actif ? 'aria-current="step"' : ""}><span class="num">${k + 1}</span><span>${e.titre}</span>${vus.has(e.id) ? '<span class="vu">vu</span>' : ""}</button></li>`).join("")}</ol></li>`).join("");
-  $("#choix").innerHTML = NIVEAUX.map((n, i) => `<optgroup label="${n}">${ETAPES.map((e, k) => e.n !== i ? "" : `<option value="${k}" ${k === actif ? "selected" : ""}>${k + 1}. ${e.titre}${vus.has(e.id) ? " (vu)" : ""}</option>`).join("")}</optgroup>`).join("");
-  $("#jauge i").style.width = vus.size / ETAPES.length * 100 + "%";
-  $("#compte").textContent = vus.size === ETAPES.length ? "Dossier complet : rendez votre verdict" : vus.size ? `${vus.size} indice${vus.size > 1 ? "s" : ""} sur ${ETAPES.length}` : "Aucun indice pour l'instant";
+/* ---------- Navigation : un écran à la fois, le bouton Retour du téléphone fonctionne ---------- */
+function router() {
+  const h = location.hash.slice(1), k = ETAPES.findIndex(e => e.id === h);
+  const cible = k >= 0 ? "visite" : ECRANS.includes(h) ? h : ANCIENS[h] || "accueil";
+  if (k >= 0 && k !== actif) { arreter(); actif = k; }
+  if (k >= 0) stock.ecrire("etape", ETAPES[actif].id);
+  document.querySelectorAll("dialog[open]").forEach(d => d.close());
+  ecran = cible;
+  document.body.dataset.ecran = ecran;
+  ECRANS.forEach(e => { $("#ecran-" + e).hidden = e !== ecran; });
+  document.querySelectorAll(".onglets a").forEach(a => a.hash === "#" + ecran ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.title = (ecran === "visite" ? ETAPES[actif].titre + ", " : "") + "Château de Pau, le guide de visite";
+  dessiner();
+  scrollTo({ top: 0, behavior: "instant" });
+  const ici = $("#liste [aria-current]");
+  if (ecran === "visite" && ici.offsetParent) $("#liste").scrollTop += ici.getBoundingClientRect().top - $("#liste").getBoundingClientRect().top - 120;
+}
+function aller(k) { location.hash = ETAPES[Math.min(ETAPES.length - 1, Math.max(0, k))].id; }
+function dessiner() {
+  dessinerListes(); dessinerFiche(); dessinerDock(); dessinerDossier();
+  dessinerEpoque(+$("#curseur").value);
+  const commence = vus.size > 0 || actif > 0;
+  $("#commencer").textContent = commence ? `Reprendre : ${ETAPES[actif].titre.replace(/^L(a|e|es) |^L'/, m => m.toLowerCase())}` : "Commencer la visite";
   $("#raz").hidden = !vus.size;
 }
-const revele = e => mode === "enfant" ? vus.has(e.id) : paris[e.id] !== undefined;
+
+/* ---------- Choix de la salle ---------- */
+function dessinerListes() {
+  const html = NIVEAUX.map((n, i) => `<section><h3>${n}</h3><ul>${ETAPES.map((e, k) => e.n !== i ? "" :
+    `<li><a href="#${e.id}" ${k === actif ? 'aria-current="true"' : ""}>${icone(e.icone)}<span><strong>${k + 1}. ${e.titre}</strong>${REPERER[e.id]}</span>${vus.has(e.id) ? '<svg class="coche" viewBox="0 0 24 24" role="img" aria-label="Vu"><path d="M4 13l5 5L20 6"/></svg>' : ""}</a></li>`).join("")}</ul></section>`).join("");
+  $("#liste").innerHTML = html; $("#salles-liste").innerHTML = html;
+  $("#jauge").innerHTML = ETAPES.map((e, k) => `<i class="${vus.has(e.id) ? "vu" : ""} ${k === actif ? "ici" : ""} ${k && ETAPES[k - 1].n !== e.n ? "etage" : ""}"></i>`).join("");
+  $("#ou").innerHTML = `<strong>${actif + 1}/${ETAPES.length}</strong> ${NIVEAUX[ETAPES[actif].n]}`;
+  $("#compte").textContent = vus.size || ""; $("#compte").hidden = !vus.size;
+}
+
+/* ---------- La salle ---------- */
 function dessinerFiche() {
   const e = ETAPES[actif], q = ENQUETE[e.id], enfant = mode === "enfant", ouvert = revele(e), choix = paris[e.id];
   const [question, options, bon] = q.pari;
@@ -86,69 +116,159 @@ function dessinerFiche() {
     ? `<p class="question">${e.enfant[0]}</p>${ouvert ? `<p class="resultat">${e.enfant[1]}</p>` : '<div class="paris"><button type="button" data-pari="-1">Voir la réponse</button></div>'}`
     : `<p class="question">${question}</p>${ouvert
       ? `<p class="resultat"><strong>${choix === bon ? "Bien vu." : choix < 0 ? "La réponse :" : "Eh non."}</strong> ${options[bon]}.</p>`
-      : `<div class="paris">${options.map((o, i) => `<button type="button" data-pari="${i}">${o}</button>`).join("")}<button type="button" class="langue" data-pari="-1">Je donne ma langue au chat</button></div>`}`;
+      : `<div class="paris">${options.map((o, i) => `<button type="button" data-pari="${i}">${o}</button>`).join("")}<button type="button" class="langue" data-pari="-1">Voir la réponse sans parier</button></div>`}`;
   $("#fiche").innerHTML = `
-    <header>${icone(e.icone)}<div><p class="lieu">${NIVEAUX[e.n]}${e.phare ? ", à ne pas manquer" : ""}</p><h3 tabindex="-1">${e.titre}</h3></div></header>
+    <header>${icone(e.icone)}<div><h2 tabindex="-1">${e.titre}</h2><p class="reperer">${REPERER[e.id]}</p></div></header>
     ${enfant ? "" : `<p class="accroche">${q.accroche}</p>`}
-    <div class="corps"><div class="textes">${pari}
-      ${!ouvert ? "" : `<div id="revelation" tabindex="-1">${enfant ? `<h4>Ouvre l'œil</h4><p>${e.voir}</p>` : `<p class="scene">${q.scene}</p><h4>À vous de voir</h4><p>${q.oeil}</p>`}
-      <p class="piece ${q.piece[1]}"><span>Ajouté au dossier</span><strong>${q.piece[0]}</strong>${CAMPS[q.piece[1]]}</p>
-      <div class="commentaire"><button type="button" id="ecouter" class="second">Écouter</button>${enfant ? "" : `<details><summary>Quelques détails de plus</summary><p>${e.voir} ${e.recit}</p></details>`}</div>
-      <p class="suite"><strong>Et maintenant ?</strong> ${q.suite}</p></div>`}
-    </div><figure>${plan({ parties: TOUTES, repere: e.zone })}<figcaption>${e.zone ? "Emplacement approximatif" : "Le plan officiel ne situe pas cette salle : suivez le guide"}</figcaption></figure></div>
-    <nav aria-label="Étapes"><button type="button" class="second" data-pas="-1" ${actif ? "" : "disabled"}>Précédent</button><button type="button" class="second" data-pas="1" ${actif < ETAPES.length - 1 ? "" : "disabled"}>Suivant</button></nav>`;
+    ${pari}
+    ${!ouvert ? "" : `<div id="revelation" tabindex="-1">${enfant ? `<div class="oeil"><h3>Ouvre l'œil</h3><p>${e.voir}</p></div>` : `<p class="scene">${q.scene}</p><div class="oeil"><h3>À vous de voir</h3><p>${q.oeil}</p></div>`}
+    <p class="piece"><span>Ajouté au dossier</span><strong>${q.piece[0]}</strong>${CAMPS[q.piece[1]]}</p>
+    ${enfant ? "" : `<details><summary>Quelques détails de plus</summary><p>${e.voir} ${e.recit}</p></details>`}
+    <p class="suite">${q.suite}</p></div>`}
+    ${e.zone ? '<p class="lien-plan"><a href="#plan">Situer sur le plan</a></p>' : ""}`;
 }
-function taire() {
-  if (voix) speechSynthesis.cancel();
-  if (audio) { audio.pause(); audio = null; }
+function decouvrir(choix, focus = true) {
+  const id = ETAPES[actif].id;
+  if (mode !== "enfant" && paris[id] === undefined) { paris[id] = choix; stock.ecrire("paris", paris); }
+  vus.add(id); stock.ecrire("vus", [...vus]);
+  dessiner();
+  if (focus) { $("#revelation").focus({ preventScroll: true }); $("#fiche .question").scrollIntoView({ block: "start" }); }
 }
-function aller(k, focus = true) {
-  taire();
-  actif = Math.min(ETAPES.length - 1, Math.max(0, k));
-  stock.ecrire("etape", ETAPES[actif].id);
-  dessinerListe(); dessinerFiche();
-  if (focus) { $("#fiche h3").focus({ preventScroll: true }); $("#fiche").scrollIntoView({ block: "start" }); }
+$("#fiche").addEventListener("click", e => { const b = e.target.closest("[data-pari]"); if (b) decouvrir(+b.dataset.pari); });
+
+// Balayage latéral, sauf depuis le bord où il sert au Retour du téléphone.
+let touche = null;
+$("#fiche").addEventListener("touchstart", e => { const t = e.touches[0]; touche = e.touches.length === 1 && t.clientX > 30 && t.clientX < innerWidth - 30 ? [t.clientX, t.clientY] : null; }, { passive: true });
+$("#fiche").addEventListener("touchend", e => {
+  if (!touche) return;
+  const t = e.changedTouches[0], dx = t.clientX - touche[0], dy = t.clientY - touche[1];
+  touche = null;
+  if (Math.abs(dx) > 80 && Math.abs(dx) > 2.5 * Math.abs(dy) && !String(getSelection())) aller(actif + (dx < 0 ? 1 : -1));
+}, { passive: true });
+
+/* ---------- Audioguide ---------- */
+const son = new Audio();
+son.preload = "none";
+let piste = "", erreur = false;
+const VITESSES = [1, 1.25, 1.5, .8];
+let vitesse = stock.lire("vitesse", 1);
+const duree = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "";
+function arreter() { son.pause(); piste = ""; erreur = false; }
+function jouer() {
+  const e = ETAPES[actif], voulue = `audio/${e.id}-${mode}.mp3`;
+  if (piste !== voulue) { piste = voulue; son.src = voulue; }
+  else if (erreur) son.load();
+  erreur = false;
+  son.playbackRate = son.defaultPlaybackRate = vitesse;
+  son.play().catch(x => { if (x.name !== "AbortError") { erreur = true; dessinerDock(); } });
+  if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: e.titre, artist: "Château de Pau", album: NIVEAUX[e.n], artwork: [{ src: "icones/icone-512.png", sizes: "512x512", type: "image/png" }] });
 }
-function ecouter(b) {
-  if ((audio && !audio.paused) || (voix && speechSynthesis.speaking)) { taire(); b.textContent = "Écouter"; return; }
-  const e = ETAPES[actif];
-  const a = new Audio(`audio/${e.id}-${mode}.mp3`);
-  audio = a;
-  let replie = false;
-  const fin = () => { if (audio === a) audio = null; b.textContent = "Écouter"; };
-  const secours = () => {
-    if (replie) return; replie = true;
-    if (audio === a) audio = null;
-    if (!voix) { b.textContent = "Écouter"; return; }
-    const m = new SpeechSynthesisUtterance(`${e.titre}. ` + (mode === "enfant" ? `${e.enfant[0]} ${e.voir}` : `${e.voir} ${e.recit}`));
-    m.lang = "fr-FR"; m.rate = .95;
-    m.onend = m.onerror = () => { b.textContent = "Écouter"; };
-    speechSynthesis.speak(m); b.textContent = "Arrêter";
-  };
-  a.onended = fin;
-  a.onerror = secours;
-  a.play().then(() => { b.textContent = "Arrêter"; }).catch(secours);
+const basculer = () => son.paused || !piste ? jouer() : son.pause();
+const sauter = s => { if (piste) son.currentTime = Math.max(0, Math.min(son.duration || 0, son.currentTime + s)); };
+function dessinerDock() {
+  const joue = piste && !son.paused;
+  $("#lecteur").hidden = !piste || erreur;
+  $("#lire").innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${joue ? "M6 4h4v16H6zM14 4h4v16h-4z" : "M7 4l13 8-13 8z"}"/></svg>${erreur ? "Réessayer" : joue ? "Pause" : piste && son.currentTime ? "Reprendre" : "Écouter"}`;
+  $("#etat-son").textContent = erreur ? "Piste indisponible. Vérifiez le réseau, ou téléchargez l'audio depuis l'accueil." : "";
+  $("#vitesse").textContent = `×${String(vitesse).replace(".", ",")}`;
+  $("#avant").disabled = !actif;
+  const fin = actif === ETAPES.length - 1;
+  $("#apres").textContent = fin ? "Verdict" : "Suivant";
+  $("#apres").setAttribute("aria-label", fin ? "Rendre mon verdict" : `Suivant : ${ETAPES[actif + 1].titre}`);
 }
-$("#liste").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) aller(+b.dataset.k); });
-$("#choix").addEventListener("change", e => aller(+e.target.value, false));
-$("#fiche").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.pas) aller(actif + +b.dataset.pas);
-  else if (b.id === "ecouter") ecouter(b);
-  else if (b.dataset.pari) {
-    const id = ETAPES[actif].id;
-    if (mode !== "enfant") { paris[id] = +b.dataset.pari; stock.ecrire("paris", paris); }
-    vus.add(id); stock.ecrire("vus", [...vus]);
-    dessinerListe(); dessinerFiche(); dessinerDossier();
-    $("#revelation").focus({ preventScroll: true });
-  }
+function dessinerTemps() {
+  if (!isFinite(son.duration)) return;
+  $("#temps").max = son.duration; $("#temps").value = son.currentTime;
+  $("#temps").setAttribute("aria-valuetext", `${duree(son.currentTime)} sur ${duree(son.duration)}`);
+  $("#minutes").textContent = `${duree(son.currentTime)} / ${duree(son.duration)}`;
+}
+["play", "pause", "loadedmetadata"].forEach(n => son.addEventListener(n, () => { dessinerDock(); dessinerTemps(); }));
+son.addEventListener("timeupdate", dessinerTemps);
+son.addEventListener("error", () => { if (piste) { erreur = true; dessinerDock(); } });
+// Écouter jusqu'au bout vaut découverte : on peut faire la visite téléphone en poche.
+son.addEventListener("ended", () => { if (!revele(ETAPES[actif])) decouvrir(-1, false); son.currentTime = 0; dessinerDock(); });
+$("#lire").addEventListener("click", basculer);
+$("#recul").addEventListener("click", () => sauter(-10));
+$("#temps").addEventListener("input", e => { son.currentTime = +e.target.value; });
+$("#vitesse").addEventListener("click", () => { vitesse = VITESSES[(VITESSES.indexOf(vitesse) + 1) % VITESSES.length]; son.playbackRate = son.defaultPlaybackRate = vitesse; stock.ecrire("vitesse", vitesse); dessinerDock(); });
+$("#avant").addEventListener("click", () => aller(actif - 1));
+$("#apres").addEventListener("click", () => { if (actif === ETAPES.length - 1) location.hash = "dossier"; else aller(actif + 1); });
+if ("mediaSession" in navigator) {
+  const enchainer = p => () => { const k = actif + p; if (!ETAPES[k]) return; aller(k); addEventListener("hashchange", jouer, { once: true }); };
+  Object.entries({ play: jouer, pause: () => son.pause(), seekbackward: () => sauter(-10), seekforward: () => sauter(10), previoustrack: enchainer(-1), nexttrack: enchainer(1) })
+    .forEach(([n, f]) => { try { navigator.mediaSession.setActionHandler(n, f); } catch { /* action non gérée */ } });
+}
+
+/* ---------- Panneaux et réglages ---------- */
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-ouvre]");
+  if (o) { const d = $("#" + o.dataset.ouvre); d.showModal(); d.querySelector('[aria-current]')?.scrollIntoView({ block: "center" }); return; }
+  const f = e.target.closest("dialog [data-ferme]");
+  if (f) return f.closest("dialog").close();
+  if (e.target.matches("dialog")) return e.target.close();
+  if (e.target.closest("dialog a, #liste a")?.hash === location.hash) $("#salles").close();
+  const r = e.target.closest("[data-regle]");
+  if (r) regler(r.dataset.regle, r.dataset.val);
 });
-$("#raz").addEventListener("click", () => { vus.clear(); paris = {}; verdict = null; stock.ecrire("vus", []); stock.ecrire("paris", paris); stock.ecrire("verdict", null); aller(0, false); dessinerDossier(); });
-document.querySelectorAll("[name=mode]").forEach(r => {
-  r.checked = r.value === mode;
-  r.addEventListener("change", () => { taire(); mode = r.value; stock.ecrire("mode", mode); dessinerFiche(); });
+let veille = null;
+async function garderAllume() {
+  try {
+    if (stock.lire("ecran", "non") === "oui" && document.visibilityState === "visible") veille = await navigator.wakeLock.request("screen");
+    else { await veille?.release(); veille = null; }
+  } catch { /* refusé, par exemple batterie faible */ }
+}
+function regler(cle, val) {
+  stock.ecrire(cle, val);
+  if (cle === "mode" && val !== mode) { arreter(); mode = val; dessiner(); etatHorsLigne(); }
+  if (cle === "theme" || cle === "taille") document.documentElement.dataset[cle] = val;
+  if (cle === "ecran") garderAllume();
+  dessinerReglages();
+}
+function dessinerReglages() {
+  const v = { mode, theme: stock.lire("theme", "auto"), taille: stock.lire("taille", "1"), ecran: stock.lire("ecran", "non") };
+  document.querySelectorAll("[data-regle]").forEach(b => b.setAttribute("aria-pressed", v[b.dataset.regle] === b.dataset.val));
+}
+$("#bloc-ecran").hidden = !("wakeLock" in navigator);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") garderAllume(); });
+$("#raz").addEventListener("click", () => { $("#raz").hidden = true; $("#raz-sur").hidden = false; $("#raz-oui").focus(); });
+$("#raz-non").addEventListener("click", () => { $("#raz-sur").hidden = true; $("#raz").hidden = false; });
+$("#raz-oui").addEventListener("click", () => {
+  vus.clear(); paris = {}; verdict = null; actif = 0; arreter();
+  ["vus", "paris", "verdict", "etape"].forEach(c => stock.ecrire(c, c === "vus" ? [] : c === "paris" ? {} : null));
+  $("#raz-sur").hidden = true; $("#options").close();
+  if (location.hash === "#visite") dessiner(); else location.hash = "visite";
 });
-addEventListener("pagehide", taire);
+
+/* ---------- Hors connexion ---------- */
+const CACHE_AUDIO = "chateau-de-pau-audio";
+const pistes = () => ETAPES.map(e => new URL(`audio/${e.id}-${mode}.mp3`, location.href).href);
+const horsLignePossible = "serviceWorker" in navigator && "caches" in window && location.protocol === "https:";
+let telecharge = false;
+async function etatHorsLigne() {
+  if (!horsLignePossible) return;
+  $("#hors-ligne").hidden = false;
+  const c = await caches.open(CACHE_AUDIO), la = await Promise.all(pistes().map(u => c.match(u)));
+  if (telecharge) return;
+  const pret = la.every(Boolean);
+  $("#telecharger").hidden = pret;
+  $("#telecharger").textContent = `Télécharger l'audio (environ ${mode === "enfant" ? 2 : 5} Mo)`;
+  $("#etat-hl").textContent = pret ? "Tout est sur votre téléphone. Vous pouvez passer en mode avion." : "Le réseau peut manquer derrière des murs épais. Prenez l'audio avant d'entrer.";
+}
+$("#telecharger").addEventListener("click", async () => {
+  telecharge = true; $("#telecharger").disabled = true;
+  const urls = pistes(), c = await caches.open(CACHE_AUDIO);
+  let n = 0, rates = 0;
+  const suite = [...urls];
+  await Promise.all([0, 1, 2, 3].map(async () => {
+    for (let u; (u = suite.shift());) {
+      try { const r = await fetch(u, { cache: "no-cache" }); if (r.status !== 200) throw 0; await c.put(u, r); n++; } catch { rates++; }
+      $("#telecharger").textContent = `${n} pistes sur ${urls.length}`;
+    }
+  }));
+  telecharge = false; $("#telecharger").disabled = false;
+  await etatHorsLigne();
+  if (rates) $("#etat-hl").textContent = `${rates} piste${rates > 1 ? "s n'ont" : " n'a"} pas pu être téléchargée${rates > 1 ? "s" : ""}. Réessayez avec un meilleur réseau.`;
+});
 
 /* ---------- Le château à travers les siècles ---------- */
 let partie = null;
@@ -157,7 +277,7 @@ function dessinerEpoque(i) {
   EPOQUES.slice(0, i + 1).forEach(e => { p = p.concat(e.neuf).filter(x => !(e.sans || []).includes(x)); });
   const e = EPOQUES[i];
   if (!p.includes(partie)) partie = null;
-  $("#grandplan").innerHTML = plan({ parties: p, neuf: e.neuf, cliquable: true });
+  $("#grandplan").innerHTML = plan({ parties: p, neuf: e.neuf, cliquable: true, repere: i === EPOQUES.length - 1 ? ETAPES[actif].zone : null });
   $("#an").textContent = e.an; $("#epoque").textContent = e.texte;
   $("#curseur").setAttribute("aria-valuetext", e.an);
   montrer(partie);
@@ -182,17 +302,17 @@ let verdict = stock.lire("verdict", null);
 function dessinerDossier() {
   $("#pieces").innerHTML = Object.entries(CAMPS).map(([c, nom]) => {
     const p = ETAPES.filter(e => vus.has(e.id) && ENQUETE[e.id].piece[1] === c);
-    return `<div><h3>${nom}</h3>${p.length ? `<ul>${p.map(e => `<li><a href="#fiche" data-aller="${ETAPES.indexOf(e)}">${ENQUETE[e.id].piece[0]}</a></li>`).join("")}</ul>` : "<p>Rien pour l'instant.</p>"}</div>`;
+    return `<div><h3>${nom}</h3>${p.length ? `<ul>${p.map(e => `<li><a href="#${e.id}">${ENQUETE[e.id].piece[0]}</a></li>`).join("")}</ul>` : "<p>Rien pour l'instant.</p>"}</div>`;
   }).join("");
   const reste = SEUIL - vus.size;
   $("#verdict").innerHTML = reste > 0
     ? `<p>Encore ${reste} indice${reste > 1 ? "s" : ""} avant de pouvoir vous prononcer.</p><div class="actions"><button type="button" data-aller="${Math.max(0, ETAPES.findIndex(e => !vus.has(e.id)))}">Chercher un indice</button></div>`
     : `<div class="actions">${VERDICTS.map((v, i) => `<button type="button" data-v="${i}" aria-pressed="${verdict === i}">${v[0]}</button>`).join("")}</div>${verdict === null ? "" : `<p class="sentence">${VERDICTS[verdict][1]}</p><p>Aucune réponse n'est fausse. Défendez la vôtre devant quelqu'un qui en a choisi une autre.</p>`}`;
 }
-$("#dossier").addEventListener("click", e => {
+$("#verdict").addEventListener("click", e => {
   const b = e.target.closest("[data-aller],[data-v]"); if (!b) return;
-  if (b.dataset.aller) { e.preventDefault(); aller(+b.dataset.aller); }
-  else { verdict = +b.dataset.v; stock.ecrire("verdict", verdict); dessinerDossier(); $(`[data-v="${verdict}"]`).focus({ preventScroll: true }); }
+  if (b.dataset.aller) return aller(+b.dataset.aller);
+  verdict = +b.dataset.v; stock.ecrire("verdict", verdict); dessinerDossier(); $(`[data-v="${verdict}"]`).focus({ preventScroll: true });
 });
 
 /* ---------- Ouvert ou fermé, à l'heure de Paris ---------- */
@@ -210,8 +330,10 @@ function statut(d = new Date()) {
 }
 function dessinerStatut() { const [a, b] = statut(); $("#statut").innerHTML = `<strong>${a}</strong> ${b}`; }
 
-aller(actif, false);
-dessinerEpoque(EPOQUES.length - 1);
-dessinerDossier();
+addEventListener("hashchange", router);
+dessinerReglages();
+router();
 dessinerStatut(); setInterval(dessinerStatut, 60000);
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+garderAllume();
+if (horsLignePossible) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
+etatHorsLigne();

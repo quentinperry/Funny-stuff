@@ -235,3 +235,25 @@ function texteAudio(e, mode) {
     ? [e.titre + ".", e.enfant[0], e.enfant[1], e.voir]
     : [e.titre + ".", q.accroche, q.pari[0], q.pari[1][q.pari[2]] + ".", q.scene, q.oeil, q.suite];
 }
+
+// Ce qui permet de reconnaître la salle d'un coup d'œil, sans éventer le pari.
+const REPERER = {
+  portique: "Les arcades et les deux tours qui les encadrent",
+  cour: "Les visages sculptés sur les murs",
+  cuisines: "Les deux cheminées et la maquette",
+  officiers: "Les statues d'Henri IV et de Sully",
+  couverts: "La table géante et le roi de marbre",
+  escalier: "Les lettres sculptées dans la frise",
+  attente: "Le lustre et les tapisseries de chasse",
+  salon: "Le plafond doré et l'enfant de bronze",
+  famille: "Un salon tranquille, après le grand salon",
+  empereur: "Le cabinet espagnol à petits tiroirs",
+  imperatrice: "Le lit à colonnes torses, les porcelaines",
+  peintures: "De petits tableaux sur Henri IV",
+  bourbon: "Des portraits de famille",
+  vasselot: "Une vie de roi en tableaux",
+  jeanne: "Le grand lit sculpté, daté de 1562",
+  roi: "La carapace sous les lances et le panache",
+  jardins: "La façade et ses deux tours jumelles",
+  parc: "Les vieux arbres et la statue de Fébus"
+};

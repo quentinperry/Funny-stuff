@@ -2,23 +2,26 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5b91f">
-<meta name="description" content="Visitez le château de Pau comme une enquête : 18 indices pour démêler le vrai Henri IV de sa légende, plan à travers les siècles, audioguide et infos pratiques.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1a1614">
+<meta name="apple-mobile-web-app-title" content="Château de Pau">
+<meta name="description" content="Visitez le château de Pau comme une enquête : 18 indices pour démêler le vrai Henri IV de sa légende, audioguide, plan et infos pratiques.">
 <title>Château de Pau, le guide de visite</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5b91f'/%3E%3Cpath d='M8 28V8h4v4h3V8h3v4h3V8h4v20z' fill='%23b0141e'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600;700&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="polices/grenze-gotisch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>for(const c of["theme","taille"])try{const v=JSON.parse(localStorage.getItem("pau-"+c));if(v)document.documentElement.dataset[c]=v}catch{}</script>
 </head>
-<body>
-<header class="accueil">
-  <div class="haut">
+<body data-ecran="accueil">
+<main>
+<section id="ecran-accueil">
+  <header class="accueil"><div class="haut">
     <h1>Château de Pau</h1>
     <p>Au deuxième étage, une carapace de tortue passe pour le berceau d'Henri IV. Des hommes ont risqué leur tête pour elle. Reste à savoir si un bébé y a jamais dormi.</p>
-    <p class="statut" id="statut" aria-live="polite"></p>
-    <div class="actions"><a class="bouton" href="#visite">Ouvrir l'enquête</a><a href="#intro">Le contexte d'abord</a></div>
+    <div class="actions"><a class="bouton" id="commencer" href="#visite">Commencer la visite</a></div>
+    <p id="statut" aria-live="polite"></p>
   </div>
   <svg viewBox="0 0 1200 430" role="img" aria-label="La façade sud du château, le donjon de brique à droite, et les deux vaches du blason du Béarn au premier plan">
 <path d="M0 330C200 290 330 300 520 300S980 290 1200 322V430H0z" fill="#e39a12"/>
@@ -30,9 +33,15 @@
 <defs><g id="vache"><path d="M20 34C40 24 96 30 122 26C132 14 142 10 152 12L160 6L163 14C172 18 178 28 184 36C184 43 176 46 168 43C160 46 154 52 150 62C146 74 142 78 140 82L143 118H134L128 88L122 118H113L115 84C94 92 70 90 56 82L50 100L54 118H45L38 100L34 118H25L28 88C18 74 14 50 20 34Z" fill="#b0141e"/><path d="M64 84q8 12 18 1z" fill="#b0141e"/><path d="M21 36C8 40 10 62 12 84" fill="none" stroke="#b0141e" stroke-width="5" stroke-linecap="round"/><path d="M8 82l8 0-2 14-6-4z" fill="#b0141e"/><path d="M152 12C146 4 148-4 156-8M160 8C166 2 174 0 176-8" fill="none" stroke="#164a86" stroke-width="5" stroke-linecap="round"/><path d="M134 24C138 40 146 48 156 50" fill="none" stroke="#164a86" stroke-width="6"/><path d="M144 50h12l4 16h-20z" fill="#164a86"/><circle cx="165" cy="25" r="2.6" fill="#f5b91f"/></g></defs><use href="#vache" transform="translate(330 292) scale(1.05)"/><use href="#vache" transform="translate(600 302) scale(1.05)"/>
 </svg>
 </header>
-<nav class="barre" aria-label="Sections"><a href="#intro">Intro</a><a href="#visite">Visite</a><a href="#siecles">Plan</a><a href="#dossier">Dossier</a><a href="#pratique">Pratique</a></nav>
-<main>
-<section id="intro" class="contexte"><div class="large">
+  <div class="large preparer">
+    <h2>Avant d'entrer</h2>
+    <div class="trois">
+      <div><h3>Pour qui ?</h3><div class="choix"><button type="button" data-regle="mode" data-val="adulte">Adultes</button><button type="button" data-regle="mode" data-val="enfant">Enfants</button></div><p>La version enfants pose une question simple par salle.</p></div>
+      <div id="hors-ligne" hidden><h3>Sans réseau</h3><button type="button" id="telecharger"></button><p id="etat-hl" aria-live="polite"></p></div>
+      <div><h3>Pendant la visite</h3><p>Mettez vos écouteurs et le téléphone en silencieux. Si le groupe avance, touchez le nom de l'étage en haut de l'écran pour retrouver votre salle.</p></div>
+    </div>
+  </div>
+  <div class="contexte"><div class="large">
   <h2>Ce château sait très bien raconter des histoires</h2>
   <p class="chapeau">Un petit État des Pyrénées y a donné un roi à la France. Puis la France a transformé la maison natale de ce roi en théâtre de sa légende. Certaines pièces sont vraies, d'autres sont d'admirables mises en scène. Toutes sont présentées avec le même aplomb.</p>
   <div class="vies">
@@ -49,30 +58,37 @@
     <div><dt>Henri IV</dt><dd>1553-1610. Le fils de Jeanne. Votre principal suspect.</dd></div>
     <div><dt>Louis-Philippe</dt><dd>1773-1850. Le roi restaurateur. Décorateur de génie ou faussaire ?</dd></div>
   </dl>
-  <div class="actions"><a class="bouton" href="#visite">Chercher le premier indice</a></div>
-</div></section>
-<section id="visite"><div class="large">
-  <h2>Dix-huit salles, dix-huit indices</h2>
-  <p class="intro">Pariez d'abord, lisez ensuite. L'ordre suit la visite guidée habituelle, qui peut varier selon les jours : piochez librement.</p>
-  <div class="reglages">
-    <fieldset aria-label="Version du guide"><label><input type="radio" name="mode" value="adulte"><span>Adultes</span></label><label><input type="radio" name="mode" value="enfant"><span>Enfants</span></label></fieldset>
-    <div class="avance"><div id="jauge"><i></i></div><span id="compte" aria-live="polite"></span><button type="button" id="raz">Tout effacer</button></div>
+  </div></div>
+</section>
+
+<section id="ecran-visite" hidden>
+  <div class="bandeau">
+    <div class="ligne"><button type="button" id="ou" data-ouvre="salles" aria-haspopup="dialog"></button><button type="button" class="rond" data-ouvre="options" aria-haspopup="dialog" aria-label="Réglages">Aa</button></div>
+    <div id="jauge" aria-hidden="true"></div>
   </div>
-  <div class="visite"><div><label class="choix"><span class="lieu">Aller à une étape</span><select id="choix"></select></label><ol id="liste"></ol></div><article id="fiche"></article></div>
-</div></section>
-<section id="siecles" class="siecles"><div class="large">
-  <h2>Regardez-le grandir</h2>
-  <p class="intro">Faites glisser le curseur : ce qui vient d'être construit apparaît en or.</p>
+  <div class="visite"><nav id="liste" class="salles" aria-label="Salles"></nav><article id="fiche"></article></div>
+</section>
+
+<section id="ecran-plan" class="siecles" hidden><div class="large">
+  <h1>Regardez-le grandir</h1>
+  <p>Faites glisser le curseur : ce qui vient d'être construit apparaît en or. Le point rouge montre votre étape.</p>
   <div class="grille"><div id="grandplan"></div><div>
-    <p id="an"></p><p id="epoque" aria-live="polite"></p>
+    <p id="an"></p>
     <input type="range" id="curseur" min="0" step="1" aria-label="Époque"><div class="bornes"><span>1180</span><span>Aujourd'hui</span></div>
+    <p id="epoque" aria-live="polite"></p>
     <p id="partie" aria-live="polite"></p>
   </div></div>
   <p>Plan schématique, sans échelle.</p>
 </div></section>
-<section id="dossier" class="legendes"><div class="large"><h2>Qui a inventé le bon roi Henri ?</h2><p class="intro">Vos indices se rangent ici à mesure que vous avancez.</p><div id="pieces"></div><h3>Votre verdict</h3><div id="verdict" aria-live="polite"></div></div></section>
-<section id="pratique" class="pratique"><div class="large">
-  <h2>Avant de venir</h2>
+
+<section id="ecran-dossier" class="legendes" hidden><div class="large">
+  <h1>Qui a inventé le bon roi Henri ?</h1><p>Vos indices se rangent ici à mesure que vous avancez.</p>
+  <h2>Votre verdict</h2><div id="verdict" aria-live="polite"></div>
+  <div id="pieces"></div>
+</div></section>
+
+<section id="ecran-infos" class="pratique" hidden><div class="large">
+  <h1>Infos pratiques</h1>
   <dl>
     <div><dt>Horaires du musée</dt><dd>Tous les jours, entrées de 9h30 à 11h45 et de 14h à 17h. Horaires élargis en été. Fermé les 1er janvier, 1er mai et 25 décembre. Les 24 et 31 décembre, dernier départ à 15h45.</dd></div>
     <div><dt>Tarifs</dt><dd>10 € plein tarif, 8 € réduit. Gratuit avant 18 ans, pour les 18-25 ans de l'Union européenne, et pour tous le premier dimanche du mois.</dd></div>
@@ -96,6 +112,31 @@
   <p class="note">Guide personnel, sans lien avec le musée. Vos étapes vues restent dans votre navigateur.</p>
 </div></section>
 </main>
+
+<div class="bas">
+  <div id="dock" role="group" aria-label="Audioguide et navigation">
+    <p id="etat-son" aria-live="polite"></p>
+    <div id="lecteur" hidden><button type="button" id="recul" aria-label="Reculer de 10 secondes">-10 s</button><input type="range" id="temps" min="0" max="1" step="0.1" value="0" aria-label="Position dans la piste"><span id="minutes"></span><button type="button" id="vitesse" aria-label="Vitesse de lecture"></button></div>
+    <div class="commandes"><button type="button" id="avant" aria-label="Salle précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" id="lire"></button><button type="button" id="apres"></button></div>
+  </div>
+  <nav class="onglets" aria-label="Sections">
+    <a href="#accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9h3v3h3V9h6v3h3V9h3v12h-7v-5h-4v5zM12 9V3l5 2-5 2"/></svg>Accueil</a>
+    <a href="#visite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-5-7-8-7-12a7 7 0 0 1 14 0c0 4-3 7-7 12M12 7a2 2 0 1 0 .1 0"/></svg>Visite</a>
+    <a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Plan</a>
+    <a href="#dossier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3zM7 13h10"/></svg>Dossier<b id="compte" hidden></b></a>
+    <a href="#infos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .1 0M12 11v6M12 7v.5"/></svg>Infos</a>
+  </nav>
+</div>
+
+<dialog id="salles" aria-labelledby="t-salles"><div class="tete"><h2 id="t-salles">Que voyez-vous ?</h2><button type="button" class="rond" data-ferme aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="salles-liste" class="salles"></div></dialog>
+<dialog id="options" aria-labelledby="t-options"><div class="tete"><h2 id="t-options">Réglages</h2><button type="button" class="rond" data-ferme aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <h3>Version</h3><div class="choix"><button type="button" data-regle="mode" data-val="adulte">Adultes</button><button type="button" data-regle="mode" data-val="enfant">Enfants</button></div>
+  <h3>Taille du texte</h3><div class="choix"><button type="button" data-regle="taille" data-val="1">Normale</button><button type="button" data-regle="taille" data-val="2">Grande</button><button type="button" data-regle="taille" data-val="3">Très grande</button></div>
+  <h3>Luminosité de la page</h3><div class="choix"><button type="button" data-regle="theme" data-val="auto">Auto</button><button type="button" data-regle="theme" data-val="light">Claire</button><button type="button" data-regle="theme" data-val="dark">Sombre</button></div><p>En salle, la version sombre éblouit moins vos voisins.</p>
+  <div id="bloc-ecran"><h3>Garder l'écran allumé</h3><div class="choix"><button type="button" data-regle="ecran" data-val="non">Non</button><button type="button" data-regle="ecran" data-val="oui">Oui</button></div></div>
+  <button type="button" id="raz" class="discret">Recommencer la visite à zéro</button>
+  <div id="raz-sur" hidden><p>Vos indices et votre verdict seront effacés.</p><div class="choix"><button type="button" id="raz-oui">Tout effacer</button><button type="button" id="raz-non">Garder</button></div></div>
+</dialog>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>
