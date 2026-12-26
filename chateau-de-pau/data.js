@@ -107,7 +107,7 @@ const FICHES = {
 
 // L'enquête : une accroche, un pari, une révélation, un défi pour l'œil, une pièce au dossier.
 // pari = [question, choix, indice du bon choix]. camp = "vrai", "trouble" ou "fabrique".
-// Les champs voir/recit/enfant des étapes restent la source de l'audioguide (generate-audio.mjs).
+// L'audioguide lit ces textes : voir texteAudio, en bas du fichier.
 const ENQUETE = {
   portique: {
     accroche: "Vous n'êtes pas encore entré que le château vous a déjà menti.",
@@ -227,3 +227,11 @@ const VERDICTS = [
   ["Les Palois", "L'hypothèse la plus touchante. Ce sont eux qui sortent la carapace en 1790, l'échangent en 1793 et rachètent le parc en 1796. Sans leur attachement, il n'y aurait rien à visiter."],
   ["Nous, les visiteurs", "Difficile de vous contredire. On sait que rien ne prouve l'histoire du berceau, et on monte quand même deux étages pour le voir."]
 ];
+
+// Ce que dit l'audioguide, passage par passage. Il se lance après la révélation : il peut donc tout raconter.
+function texteAudio(e, mode) {
+  const q = ENQUETE[e.id];
+  return mode === "enfant"
+    ? [e.titre + ".", e.enfant[0], e.enfant[1], e.voir]
+    : [e.titre + ".", q.accroche, q.pari[0], q.pari[1][q.pari[2]] + ".", q.scene, q.oeil, q.suite];
+}

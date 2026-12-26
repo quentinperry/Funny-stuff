@@ -93,7 +93,7 @@ function dessinerFiche() {
     <div class="corps"><div class="textes">${pari}
       ${!ouvert ? "" : `<div id="revelation" tabindex="-1">${enfant ? `<h4>Ouvre l'œil</h4><p>${e.voir}</p>` : `<p class="scene">${q.scene}</p><h4>À vous de voir</h4><p>${q.oeil}</p>`}
       <p class="piece ${q.piece[1]}"><span>Ajouté au dossier</span><strong>${q.piece[0]}</strong>${CAMPS[q.piece[1]]}</p>
-      <div class="commentaire"><button type="button" id="ecouter" class="second">Écouter</button><details><summary>Lire le commentaire audio</summary><p>${enfant ? `${e.enfant[0]} ${e.voir}` : `${e.voir} ${e.recit}`}</p></details></div>
+      <div class="commentaire"><button type="button" id="ecouter" class="second">Écouter</button>${enfant ? "" : `<details><summary>Quelques détails de plus</summary><p>${e.voir} ${e.recit}</p></details>`}</div>
       <p class="suite"><strong>Et maintenant ?</strong> ${q.suite}</p></div>`}
     </div><figure>${plan({ parties: TOUTES, repere: e.zone })}<figcaption>${e.zone ? "Emplacement approximatif" : "Le plan officiel ne situe pas cette salle : suivez le guide"}</figcaption></figure></div>
     <nav aria-label="Étapes"><button type="button" class="second" data-pas="-1" ${actif ? "" : "disabled"}>Précédent</button><button type="button" class="second" data-pas="1" ${actif < ETAPES.length - 1 ? "" : "disabled"}>Suivant</button></nav>`;

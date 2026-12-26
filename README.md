@@ -13,7 +13,8 @@ Le bouton « Écouter » lit des MP3 pré-générés avec Voxtral TTS (voix natu
 Pour régénérer après une modification des textes dans `chateau-de-pau/data.js` :
 ```bash
 cd chateau-de-pau
-MISTRAL_API_KEY=... node generate-audio.mjs          # n'ajoute que les fichiers manquants
+MISTRAL_API_KEY=... node generate-audio.mjs          # ne refait que les pistes dont le texte a changé
 MISTRAL_API_KEY=... node generate-audio.mjs --force  # régénère tout
+node generate-audio.mjs --textes                      # affiche les textes lus, sans clé
 # Voix/modèle surchargeables : VOXTRAL_VOICE, VOXTRAL_MODEL
 ```
