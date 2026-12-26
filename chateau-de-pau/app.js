@@ -66,7 +66,6 @@ const icone = n => `<svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><p
 let vus = new Set(stock.lire("vus", []));
 let mode = stock.lire("mode", "adulte");
 let actif = Math.max(0, ETAPES.findIndex(e => e.id === (location.hash.slice(1) || stock.lire("etape", ""))));
-const voix = "speechSynthesis" in window;
 let audio = null;
 
 function dessinerListe() {
@@ -89,7 +88,6 @@ function dessinerFiche() {
     <nav aria-label="Étapes"><button type="button" class="second" data-pas="-1" ${actif ? "" : "disabled"}>Précédent</button><button type="button" class="second" data-pas="1" ${actif < ETAPES.length - 1 ? "" : "disabled"}>Suivant</button></nav>`;
 }
 function taire() {
-  if (voix) speechSynthesis.cancel();
   if (audio) { audio.pause(); audio = null; }
 }
 function aller(k, focus = true) {
@@ -100,24 +98,15 @@ function aller(k, focus = true) {
   if (focus) { $("#fiche h3").focus({ preventScroll: true }); $("#fiche").scrollIntoView({ block: "start" }); }
 }
 function ecouter(b) {
-  if ((audio && !audio.paused) || (voix && speechSynthesis.speaking)) { taire(); b.textContent = "Écouter"; return; }
+  if (audio && !audio.paused) { taire(); b.textContent = "Écouter"; return; }
   const e = ETAPES[actif];
   const a = new Audio(`audio/${e.id}-${mode}.mp3`);
   audio = a;
-  let replie = false;
   const fin = () => { if (audio === a) audio = null; b.textContent = "Écouter"; };
-  const secours = () => {
-    if (replie) return; replie = true;
-    if (audio === a) audio = null;
-    if (!voix) { b.textContent = "Écouter"; return; }
-    const m = new SpeechSynthesisUtterance(`${e.titre}. ` + (mode === "enfant" ? `${e.enfant[0]} ${e.voir}` : `${e.voir} ${e.recit}`));
-    m.lang = "fr-FR"; m.rate = .95;
-    m.onend = m.onerror = () => { b.textContent = "Écouter"; };
-    speechSynthesis.speak(m); b.textContent = "Arrêter";
-  };
+  const erreur = () => { if (audio === a) audio = null; b.textContent = "Réessayer"; };
   a.onended = fin;
-  a.onerror = secours;
-  a.play().then(() => { b.textContent = "Arrêter"; }).catch(secours);
+  a.onerror = erreur;
+  a.play().then(() => { b.textContent = "Arrêter"; }).catch(erreur);
 }
 $("#liste").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) aller(+b.dataset.k); });
 $("#choix").addEventListener("change", e => aller(+e.target.value, false));
@@ -204,4 +193,6 @@ aller(actif, false);
 dessinerEpoque(EPOQUES.length - 1);
 dessinerJeu();
 dessinerStatut(); setInterval(dessinerStatut, 60000);
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
+}
