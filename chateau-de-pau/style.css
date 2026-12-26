@@ -1,87 +1,73 @@
 /* Couleurs des armes du Béarn : d'or, à deux vaches de gueules, clarinées d'azur. */
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(polices/alegreya-sans-latin-400-normal.woff2)}
+@font-face{font-family:"Alegreya Sans";font-weight:500;font-display:swap;src:url(polices/alegreya-sans-latin-500-normal.woff2)}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(polices/alegreya-sans-latin-700-normal.woff2)}
+@font-face{font-family:"Grenze Gotisch";font-weight:600;font-display:swap;src:url(polices/grenze-gotisch-latin-600-normal.woff2)}
 :root{color-scheme:light dark;--or:#f5b91f;--gueules:#b0141e;--azur:#164a86;--brique:#c4572f;--encre:#1a1614;
-  --fond:light-dark(#fff,#17191f);--texte:light-dark(#1a1614,#f3eee6);--doux:light-dark(#5b524c,#b9b2a8);--trait:light-dark(#d9d3cc,#3b3e48);--rouge:light-dark(#b0141e,#ff8a80);
-  --titre:"Grenze Gotisch","Iowan Old Style",Georgia,serif}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.55 "Alegreya Sans","Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+  --fond:light-dark(#fff,#14161b);--texte:light-dark(#1a1614,#efe9e0);--doux:light-dark(#5b524c,#b3aca2);--trait:light-dark(#cfc8c0,#454954);--creux:light-dark(#f0ece6,#22252d);--rouge:light-dark(#b0141e,#ff9187);--focus:light-dark(#164a86,#8fc0ff);
+  --titre:"Grenze Gotisch","Iowan Old Style",Georgia,serif;--bas:env(safe-area-inset-bottom)}
+:root[data-theme=light]{color-scheme:light} :root[data-theme=dark]{color-scheme:dark}
+html{font-size:112.5%;-webkit-text-size-adjust:100%} html[data-taille="2"]{font-size:130%} html[data-taille="3"]{font-size:150%}
+*{box-sizing:border-box;min-width:0} [hidden]{display:none!important}
+body{margin:0;background:var(--fond);color:var(--texte);font:1rem/1.5 "Alegreya Sans","Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(76px + var(--bas))}
+body[data-ecran=visite]{padding-bottom:calc(200px + var(--bas))}
 h1,h2,h3{font-family:var(--titre);font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(2.3rem,7vw,3.4rem)} h4{margin:18px 0 2px;font-size:1rem;color:var(--rouge)} p{margin:0 0 .7em}
-a{color:inherit;text-underline-offset:3px}
-button,select{font:inherit;font-weight:700;min-height:46px;border-radius:4px;border:2px solid var(--gueules);padding:8px 18px;cursor:pointer}
-button{background:var(--gueules);color:#fff} button.second{background:none;color:var(--texte);border-color:var(--trait)} button:disabled{opacity:.35;cursor:default}
-:focus-visible{outline:3px solid light-dark(#164a86,#8fc0ff);outline-offset:3px} [tabindex="-1"]:focus{outline:none}
-.large{max-width:1180px;margin:auto;padding:64px 20px} .intro{max-width:60ch;margin-top:10px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.lieu{margin:0;font-size:1rem;color:var(--doux)}
+h1{font-size:2.5rem} h2{font-size:2rem} h3{font-size:1.45rem} p{margin:0 0 .7em}
+a{color:inherit;text-underline-offset:3px} button{font:inherit;font-weight:700;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px} [tabindex="-1"]:focus{outline:none}
+.large{max-width:1120px;margin:auto;padding:36px 20px 44px}
+.bouton,#telecharger,.legendes button{display:inline-block;background:var(--gueules);color:#fff;border:0;border-radius:6px;font-weight:700;text-decoration:none;padding:14px 22px;min-height:52px;font-size:1.05rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.choix{display:flex;max-width:400px;margin:8px 0} .choix button{flex:1;min-height:50px;padding:6px 8px;background:none;border:2px solid var(--trait)} .choix button+button{margin-left:-2px}
+.choix [aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--encre)}
+.icone{flex:none;width:60px;height:60px;padding:9px;background:var(--or)} .icone path{fill:none;stroke:#b0141e;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
 
-.accueil{background:var(--or);color:var(--encre);overflow:hidden}
-.accueil .haut{max-width:1180px;margin:auto;padding:36px 20px 0}
-.accueil h1{font-size:clamp(3.4rem,14vw,7.5rem);line-height:.85;font-weight:700}
-.accueil .haut p{max-width:46ch;font-size:1.12rem;margin:14px 0 0}
-.accueil .statut{font-size:1rem} .accueil .actions{align-items:center}
-a.bouton{display:inline-block;background:var(--gueules);color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:4px}
-.accueil :focus-visible{outline-color:#164a86}
-.accueil svg{display:block;width:max(100%,680px);margin-left:50%;transform:translateX(-50%)}
+.accueil{background:var(--or);color:var(--encre);overflow:hidden;--focus:#164a86}
+.accueil .haut{max-width:1120px;margin:auto;padding:calc(26px + env(safe-area-inset-top)) 20px 0}
+.accueil h1{font-size:clamp(3.3rem,16vw,7rem);line-height:.82} .accueil .haut p{max-width:44ch;margin:14px 0 0;font-size:1.08rem} .accueil #statut{font-size:1rem}
+.accueil svg{display:block;width:max(100%,640px);margin-left:50%;transform:translateX(-50%)}
+.trois{display:grid;gap:26px 44px;margin-top:18px} .trois p{margin:8px 0 0;color:var(--doux)} #telecharger{margin-top:8px} #telecharger:disabled{opacity:.8}
+.contexte{background:var(--creux)} .contexte .chapeau{font-size:1.2rem;line-height:1.4;max-width:42em;margin:12px 0 0} .lieu{margin:2px 0 6px;color:var(--doux)}
+.vies{display:grid;gap:24px 40px;margin:28px 0} .cle{background:var(--or);color:var(--encre);padding:22px 20px;margin:0 -20px 32px} .cle p{max-width:60ch;margin:6px 0 0}
+.noms{display:grid;gap:14px 28px;margin:12px 0 0} dt{font-weight:700;color:var(--rouge);font-size:1.08rem} dd{margin:0;max-width:54ch}
 
-.barre{position:fixed;inset:auto 0 0;z-index:5;display:flex;background:var(--encre);padding-bottom:env(safe-area-inset-bottom)}
-.barre a{flex:1;color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:16px 2px;font-size:1rem}
-.barre a:hover{background:var(--gueules)}
+.bandeau{position:sticky;top:0;z-index:4;background:var(--fond);padding-top:env(safe-area-inset-top)} .bandeau .ligne{display:flex;gap:10px;align-items:center;padding:6px 14px 6px 20px;max-width:1120px;margin:auto}
+#ou{flex:1;text-align:left;background:none;border:0;padding:0;min-height:48px;font-weight:500;font-size:1.02rem} #ou::after{content:"";display:inline-block;width:.5em;height:.5em;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:0 0 .18em .6em} #ou strong{margin-right:.35em}
+.rond{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--creux);padding:0;font-size:1.05rem;display:grid;place-items:center} .rond svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+#jauge{display:flex;gap:2px;max-width:1120px;margin:auto;padding:0 20px} #jauge i{flex:1;height:5px;background:var(--trait)} #jauge .etage{margin-left:6px} #jauge .vu{background:var(--or)} #jauge .ici{background:var(--gueules)} :root[data-theme=dark] #jauge .ici{background:#ff6f64}
+#liste{display:none} #fiche{padding:20px 20px 28px;max-width:680px;margin:auto;touch-action:pan-y pinch-zoom}
+#fiche header{display:flex;gap:14px;align-items:center} .reperer{margin:4px 0 0;color:var(--doux);line-height:1.3}
+.accroche{font:600 1.72rem/1.12 var(--titre);margin:20px 0 0;text-wrap:balance} .question{font-weight:700;font-size:1.15rem;line-height:1.35;margin:16px 0 0}
+.question{scroll-margin-top:calc(84px + env(safe-area-inset-top))} .paris{display:grid;gap:10px;margin-top:14px} .paris button{text-align:left;min-height:58px;padding:12px 16px;background:none;border:2px solid var(--rouge);border-radius:6px;font-size:1.05rem;line-height:1.3} .paris button:active{background:var(--or);color:var(--encre)}
+.paris .langue{border:0;font-weight:500;color:var(--doux);text-decoration:underline;text-underline-offset:3px;padding-left:0;min-height:48px}
+.resultat{font-size:1.15rem;line-height:1.35;margin:10px 0 0;padding-bottom:14px;border-bottom:2px solid var(--trait)} #revelation{padding-top:14px;animation:ouvre .4s ease-out} @keyframes ouvre{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.scene{font-size:1.08rem;line-height:1.58} .oeil{background:var(--creux);padding:16px 18px;margin:18px 0} .oeil p{margin:6px 0 0} .oeil h3{color:var(--rouge)}
+.piece{background:var(--or);color:var(--encre);padding:12px 18px;margin:18px 0} .piece span,.piece strong{display:block} .piece strong{font:600 1.5rem/1.1 var(--titre);margin:2px 0 4px}
+summary{cursor:pointer;font-weight:700;padding:13px 0;color:var(--rouge)} .suite{font-size:1.1rem;font-weight:700;margin-top:10px} .lien-plan a{display:inline-block;padding:12px 0;color:var(--doux)}
 
-.contexte{background:light-dark(#efebe5,#20232b)} .chapeau{font-size:clamp(1.25rem,3.6vw,1.55rem);line-height:1.4;max-width:44em;margin:16px 0 0}
-.contexte h3{font-size:1.9rem} .vies{display:grid;gap:28px 40px;margin:36px 0} .vies .lieu{margin:4px 0 8px}
-.cle{background:var(--or);color:var(--encre);padding:24px;margin:0 -20px 40px} .cle p{font-size:1.15rem;max-width:62ch;margin:8px 0 0}
-.noms{display:grid;gap:16px 32px;margin:16px 0 0} .noms dt{font-weight:700;color:var(--rouge);font-size:1.12rem} .noms dd{margin:0}
+.bas{position:fixed;inset:auto 0 0;z-index:5;background:var(--encre);color:#fff;padding-bottom:var(--bas);--focus:#f5b91f}
+#dock{display:none;max-width:680px;margin:auto;padding:10px 14px 4px} [data-ecran=visite] #dock{display:block}
+#dock button{border:0;background:#38312d;color:#fff;border-radius:6px;min-height:54px;font-size:1.02rem} #dock svg{width:22px;height:22px;fill:currentColor;flex:none} #avant svg{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.commandes{display:flex;gap:8px} #avant{width:54px;display:grid;place-items:center;padding:0} #avant:disabled{opacity:.35} #dock #lire{flex:1.3;display:flex;gap:9px;align-items:center;justify-content:center;background:var(--or);color:var(--encre)} #apres{flex:1}
+#lecteur{display:flex;gap:10px;align-items:center;margin-bottom:8px;font-size:.88rem;font-variant-numeric:tabular-nums} #dock #lecteur button{min-height:44px;padding:0 10px;font-size:.92rem;min-width:52px} #temps{flex:1;accent-color:var(--or);height:44px;margin:0} #etat-son{margin:0 0 8px;font-size:.95rem} #etat-son:empty{display:none}
+.onglets{display:flex;max-width:680px;margin:auto} .onglets a{position:relative;flex:1;display:grid;justify-items:center;gap:2px;padding:9px 0 8px;font-size:.8rem;font-weight:500;text-decoration:none;color:#cfc6be}
+.onglets svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round} .onglets [aria-current]{color:var(--or);font-weight:700} .onglets b{position:absolute;top:4px;left:calc(50% + 8px);background:var(--gueules);color:#fff;border-radius:10px;min-width:20px;padding:0 5px;text-align:center;font-size:.72rem;line-height:19px}
 
-.reglages{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;margin:22px 0}
-fieldset{border:0;padding:0;margin:0;display:flex} fieldset label{position:relative;cursor:pointer}
-fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
-fieldset span{display:block;padding:10px 18px;border:2px solid var(--trait);font-weight:700} fieldset label+label span{margin-left:-2px}
-fieldset input:checked+span{background:var(--or);color:var(--encre);border-color:var(--or)} fieldset input:focus-visible+span{outline:3px solid light-dark(#164a86,#8fc0ff);outline-offset:2px}
-.avance{flex:1 1 220px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center} #jauge{flex:1 1 100%;height:8px;background:var(--trait)} #jauge i{display:block;height:100%;background:var(--gueules);transition:width .3s}
-#raz{background:none;border:0;color:var(--doux);min-height:0;padding:4px;text-decoration:underline;font-weight:400}
-.visite{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-#choix{width:100%;background:var(--fond);color:var(--texte);border-color:var(--trait);font-size:1.05rem}
-#liste{display:none;list-style:none;margin:0;padding:0}
-#fiche{border-top:6px solid var(--gueules);padding-top:18px;scroll-margin-top:14px}
-#fiche header{display:flex;gap:16px;align-items:center} #fiche h3{font-size:clamp(1.9rem,6vw,2.7rem)}
-.icone{flex:none;width:76px;height:76px;padding:11px;background:var(--or)} .icone path{fill:none;stroke:#b0141e;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-.voir,.question{font-size:1.22rem;line-height:1.4} .question{font-size:1.32rem;margin-top:18px;font-weight:700}
-.accroche{font:600 clamp(1.75rem,5.6vw,2.7rem)/1.12 var(--titre);margin:22px 0 6px;max-width:24em;text-wrap:balance}
-.paris{display:grid;gap:10px;margin:14px 0 0} .paris button{text-align:left;background:none;color:var(--texte);border-color:var(--gueules);font-size:1.1rem;padding:13px 16px} .paris button:hover{background:var(--or);color:var(--encre)} .paris .langue{border-color:transparent;font-weight:400;text-decoration:underline;color:var(--doux);padding-left:0}
-.resultat{font-size:1.2rem;border-bottom:2px solid var(--trait);padding-bottom:14px} .scene{font-size:1.16rem;line-height:1.6} #revelation{animation:ouvre .45s ease-out} @keyframes ouvre{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-.piece{background:var(--or);color:var(--encre);padding:14px 18px;margin:22px 0 14px;max-width:26em} .piece span,.piece strong{display:block} .piece strong{font:600 1.65rem/1.1 var(--titre);margin:2px 0 4px}
-.commentaire{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:flex-start} .commentaire details{flex:1 1 220px} .suite{font-size:1.16rem;margin-top:12px}
-#pieces{display:grid;gap:24px 40px;margin:28px 0 40px} .legendes h3{font-size:1.7rem} #pieces h3{border-bottom:2px solid #ffffff80;padding-bottom:8px} #pieces ul{list-style:none;padding:0;margin:6px 0} #pieces a{display:block;padding:9px 0} #pieces p{margin-top:12px} .legendes button[aria-pressed=true]{background:#fff;border-color:#fff} .sentence{font-size:1.3rem;line-height:1.45;max-width:46ch;margin-top:22px}
-.textes{max-width:64ch} details{margin-bottom:8px} summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--rouge)}
-figure{margin:18px 0 0;max-width:420px} figcaption{font-size:.92rem;color:var(--doux)}
-#fiche nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px} #fiche nav button{flex:1}
-svg text{font:600 13px "Alegreya Sans",sans-serif;fill:currentColor} figure svg,#grandplan svg{display:block;width:100%}
-.terre{fill:light-dark(#efebe5,#262932)} .partie{fill:light-dark(#8c8580,#7d7f8a);stroke:var(--fond);stroke-width:2} .partie.cour{fill:light-dark(#fff,#363a46)} .partie.donjon{fill:var(--brique)} .jardin{fill:light-dark(#a9b98a,#5e7048)}
-.repere circle{fill:var(--gueules);opacity:.28} .repere .coeur{opacity:1;stroke:#fff;stroke-width:2} .nord-f{fill:currentColor}
+dialog{border:0;padding:0 20px calc(24px + var(--bas));margin:auto auto 0;width:100%;max-width:680px;max-height:88dvh;background:var(--fond);color:var(--texte);border-radius:16px 16px 0 0;overscroll-behavior:contain} dialog::backdrop{background:#000a} dialog[open]{animation:monte .22s ease-out} @keyframes monte{from{transform:translateY(40px)}}
+.tete{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:var(--fond);padding:16px 0 10px} #options h3{margin-top:18px} #options p{color:var(--doux);margin:4px 0} .discret{background:none;border:0;padding:0;min-height:48px;margin-top:18px;text-decoration:underline;font-weight:500} #raz-sur{margin-top:20px} #raz-oui{color:var(--rouge)}
+.salles h3{margin:16px 0 4px} .salles ul{list-style:none;margin:0;padding:0} .salles a{display:flex;gap:12px;align-items:center;padding:8px;margin:0 -8px;text-decoration:none;line-height:1.25;color:var(--doux)} .salles a span{flex:1} .salles strong{display:block;color:var(--texte);font-size:1.05rem} .salles .icone{width:46px;height:46px;padding:6px}
+.salles [aria-current]{background:var(--creux);box-shadow:inset 0 0 0 2px var(--rouge)} .coche{flex:none;width:24px;fill:none;stroke:var(--rouge);stroke-width:3}
 
-.siecles{background:var(--azur);color:#fff} .siecles :focus-visible,.legendes :focus-visible{outline-color:#f5b91f}
-.siecles .grille{display:grid;gap:24px;margin-top:20px}
-#grandplan .terre{fill:#0f3868} #grandplan .partie{fill:#b9cce2;stroke:#0f3868;cursor:pointer;transition:fill .25s} #grandplan .cour{fill:#2a62a3} #grandplan .donjon{fill:#e08a66} #grandplan .jardin{fill:#3f7a68} #grandplan .neuf{fill:var(--or)} #grandplan .choisi{stroke:#fff;stroke-width:4}
-#an{font:600 clamp(2.4rem,8vw,3.6rem)/1 var(--titre);color:var(--or);margin:0 0 10px} #epoque{min-height:7.8em;font-size:1.1rem}
-#curseur{width:100%;height:44px;accent-color:var(--or);margin:0;cursor:pointer} .bornes{display:flex;justify-content:space-between}
-#partie{border-top:2px solid #5b88ba;padding-top:14px;min-height:6em;margin-top:14px} #partie strong{display:block;font-size:1.15rem}
+svg text{font:700 13px "Alegreya Sans",sans-serif;fill:currentColor} #grandplan svg{display:block;width:100%} .nord-f{fill:currentColor}
+.siecles,.legendes{min-height:100dvh;padding-top:env(safe-area-inset-top);--focus:#f5b91f} .siecles{background:var(--azur);color:#fff} .siecles .large>p{margin-top:8px}
+.grille{display:grid;gap:14px} #grandplan{max-width:520px} .terre{fill:#0f3868} .partie{fill:#b9cce2;stroke:#0f3868;stroke-width:2;cursor:pointer;transition:fill .25s} .cour{fill:#2a62a3} .donjon{fill:#e08a66} .jardin{fill:#3f7a68} .partie.neuf{fill:var(--or)} .partie.choisi{stroke:#fff;stroke-width:4}
+.repere{pointer-events:none} .repere circle{fill:var(--gueules);opacity:.4} .repere .coeur{opacity:1;stroke:#fff;stroke-width:2.5}
+#an{font:600 2.4rem/1 var(--titre);color:var(--or);margin:0} #curseur{width:100%;height:48px;accent-color:var(--or);margin:0} .bornes{display:flex;justify-content:space-between;margin-bottom:12px} #epoque{min-height:6em} #partie{border-top:2px solid #5b88ba;padding-top:12px;min-height:5.5em} #partie strong{display:block;font-size:1.1rem}
+.legendes{background:var(--gueules);color:#fff} .legendes h2{margin-top:24px;font-size:1.6rem} .legendes p{margin-top:8px} .legendes button{background:var(--or);color:var(--encre)} .legendes button[aria-pressed=true]{background:#fff} .sentence{font-size:1.2rem;line-height:1.45;max-width:46ch}
+#pieces{display:grid;gap:22px 40px;margin-top:32px} #pieces h3{border-bottom:2px solid #ffffff80;padding-bottom:8px} #pieces ul{list-style:none;padding:0;margin:4px 0} #pieces a{display:block;padding:11px 0}
+.pratique .large{padding-top:calc(36px + env(safe-area-inset-top))} .pratique dl{display:grid;gap:20px 48px;margin:20px 0} .pratique ul{padding-left:20px} .pratique li{padding:5px 0} .note{color:var(--doux)}
 
-.legendes{background:var(--gueules);color:#fff} .legendes .lieu{color:#fff}
-.legendes button{background:var(--or);border-color:var(--or);color:var(--encre);min-width:120px}
-
-.pratique dl{display:grid;gap:22px 48px;margin:26px 0} dt{font-weight:700;color:var(--rouge);font-size:1.12rem} dd{margin:0;max-width:52ch}
-.pratique h3{font-size:1.7rem;margin-top:36px} .pratique ul{padding-left:20px} .pratique li{margin-bottom:4px} .note{color:var(--doux);max-width:68ch}
-
-@media(min-width:900px){
-  #pieces{grid-template-columns:repeat(3,minmax(0,1fr))} .vies{grid-template-columns:repeat(3,minmax(0,1fr))} .cle{margin-inline:0;padding:28px 32px} .noms{grid-template-columns:repeat(5,minmax(0,1fr))}
-  body{padding-bottom:0} .barre{position:sticky;inset:0 0 auto;justify-content:center} .barre a{flex:none;padding:14px 26px} html{scroll-padding-top:70px} #fiche{scroll-margin-top:74px}
-  .visite{grid-template-columns:300px minmax(0,1fr);gap:48px} .choix{display:none} #liste{display:block}
-  #liste h3{font-size:1.35rem;margin:16px 0 4px} #liste .niveau:first-child h3{margin-top:0} #liste ol{list-style:none;padding:0;margin:0}
-  #liste button{display:flex;gap:10px;width:100%;text-align:left;background:none;color:inherit;border:0;padding:7px 8px;min-height:38px;font-weight:500;line-height:1.25;align-items:baseline}
-  #liste button:hover{background:light-dark(#efebe5,#262932)} #liste [aria-current]{background:var(--or)!important;color:var(--encre);font-weight:700}
-  .num{width:1.4em;text-align:right;flex:none} .vu{margin-left:auto;font-size:.88rem;opacity:.75}
-  .corps{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px} .siecles .grille{grid-template-columns:1.15fr 1fr;gap:56px;align-items:center} .pratique dl{grid-template-columns:1fr 1fr}
-  #fiche nav{max-width:340px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(min-width:760px){.trois,.vies,#pieces{grid-template-columns:repeat(3,minmax(0,1fr))} .noms{grid-template-columns:repeat(5,minmax(0,1fr))} .cle{margin-inline:0;padding:26px 30px} .grille{grid-template-columns:1.1fr 1fr;gap:48px;align-items:center} .pratique dl{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.visite{display:grid;grid-template-columns:340px minmax(0,680px);gap:56px;max-width:1120px;margin:auto;padding:0 20px} #liste{display:block;position:sticky;top:76px;height:calc(100dvh - 240px);overflow:auto;padding:4px 10px 20px} #fiche{margin:0;padding-inline:0} #ou{pointer-events:none} #ou::after{display:none} dialog{margin:auto;border-radius:12px}}
+@media(max-height:520px){body[data-ecran=visite]{padding-bottom:140px} .onglets a{grid-auto-flow:column;padding:5px 0} #dock button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

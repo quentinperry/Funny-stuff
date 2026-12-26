@@ -1,0 +1,15 @@
+{
+  "name": "Château de Pau, le guide de visite",
+  "short_name": "Château de Pau",
+  "lang": "fr",
+  "start_url": "./#visite",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5b91f",
+  "theme_color": "#1a1614",
+  "icons": [
+    { "src": "icones/icone-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

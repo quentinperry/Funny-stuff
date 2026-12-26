@@ -8,7 +8,7 @@ Games, projects, random stuff
 🏰 Guide de visite du château de Pau : https://quentinperry.github.io/Funny-stuff/chateau-de-pau/
 
 ### Audioguide du château de Pau
-Le bouton « Écouter » lit des MP3 pré-générés avec Voxtral TTS (voix naturelle, `voxtral-mini-tts-3-0`, voix française par défaut `voice_592`), avec repli sur la voix du navigateur si un fichier manque. Les fichiers sont dans `chateau-de-pau/audio/<etape>-<adulte|enfant>.mp3`.
+Le bouton « Écouter » lit des MP3 pré-générés avec Voxtral TTS (voix naturelle, `voxtral-mini-tts-3-0`, voix française par défaut `voice_592`), sans repli sur la voix du navigateur. Ils peuvent être téléchargés depuis l'accueil du guide pour une écoute hors connexion. Les fichiers sont dans `chateau-de-pau/audio/<etape>-<adulte|enfant>.mp3`.
 
 Pour régénérer après une modification des textes dans `chateau-de-pau/data.js` :
 ```bash
